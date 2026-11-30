@@ -68,7 +68,7 @@ jobs:
           fi
 
   container:
-    if: github.ref == 'refs/tags/v5.0.0'
+    if: github.ref == 'refs/tags/v5.0.0' || github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -84,7 +84,7 @@ jobs:
         run: |
           docker build --tag "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0" .
           docker run -d --name portfolio -p 127.0.0.1:8180:80 "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0"
-          curl --retry 8 --retry-connrefused --fail --silent --show-error --output /dev/null http://127.0.0.1:8180/Muhammad_Irfan_Waseem_Portfolio/work/food-fight/
+          curl --retry 8 --retry-all-errors --retry-delay 1 --max-time 5 --fail --silent --show-error --output /dev/null http://127.0.0.1:8180/Muhammad_Irfan_Waseem_Portfolio/work/food-fight/
       - name: Publish to GitHub Packages
         env:
           GHCR_TOKEN: ${{ github.token }}
