@@ -2,6 +2,12 @@ name: Interactive portfolio
 on:
   push:
     tags: ['v5.0.0']
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-pages.yml'
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/build.mjs'
   workflow_dispatch:
 permissions:
   contents: read
