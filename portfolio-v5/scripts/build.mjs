@@ -1,0 +1,31 @@
+import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { home, work, study, notFound, redirect } from '../src/pages.mjs';
+import { legacy, origin } from '../src/config.mjs';
+
+const output = new URL('../dist/', import.meta.url);
+const projects = JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'));
+const pages = new Map([
+  ['index.html', home(projects)],
+  ['work/index.html', work(projects)],
+  ...projects.map((project, index) => [
+    'work/' + project.id + '/index.html',
+    study(project, projects[(index + 1) % projects.length], projects[(index + projects.length - 1) % projects.length])
+  ]),
+  ...Object.entries(legacy).map(([from, target]) => [from + 'index.html', redirect(target, from)]),
+  ['404.html', notFound()]
+]);
+
+await rm(output, { recursive: true, force: true });
+await cp(new URL('../public/', import.meta.url), output, { recursive: true });
+for (const [name, html] of pages) {
+  const file = new URL(name, output);
+  await mkdir(new URL('./', file), { recursive: true });
+  await writeFile(file, html);
+}
+const entries = [...pages.keys()].filter(name => name.endsWith('index.html') && !name.startsWith('projects/')).map(name =>
+  '<url><loc>' + origin + name.replace(/index[.]html$/, '') + '</loc></url>');
+await writeFile(new URL('sitemap.xml', output), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries.join('') + '</urlset>\n');
+await writeFile(new URL('robots.txt', output), 'User-agent: *\nAllow: /\nSitemap: ' + origin + 'sitemap.xml\n');
+await writeFile(new URL('.nojekyll', output), '');
+console.log('Built ' + pages.size + ' pages in ' + fileURLToPath(output));

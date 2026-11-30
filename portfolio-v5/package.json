@@ -1,0 +1,11 @@
+{
+  "name": "the-art-of-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "npm run build && npm run check",
+    "check": "node --test scripts/*.test.mjs"
+  }
+}

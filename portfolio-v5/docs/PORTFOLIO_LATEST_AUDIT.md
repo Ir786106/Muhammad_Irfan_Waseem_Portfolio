@@ -1,0 +1,36 @@
+# Portfolio audit update
+
+## Changes and evidence
+
+| Finding | Update |
+| --- | --- |
+| The homepage résumé was available in navigation but missing from the hero. | Added a direct résumé action in the hero beside Work and Contact. |
+| Food Fight opened with concept art. | The case-study hero now features official release artwork at its native aspect ratio. The archive retains the labeled concept cover. |
+| Application responsibilities were spread across the project text. | Added four role descriptions with a source link to the README at tag v1.8.0. |
+| Downloads had links but limited release context. | Added a direct section link, the stable release date, platform and installer formats, decimal file sizes, published SHA-256 values, release notes, and a separate prerelease link. The public GitHub API supplied the metadata and both direct installer URLs returned HTTP 200 after redirects. |
+| EduQuest screenshots supported direct navigation only. | Added a native dialog with previous and next controls, arrow keys, touch swipe and Escape. Closing restores the triggering link. Direct image links remain available with JavaScript disabled. |
+| Case-study social metadata reused the personal homepage card. | All seven project pages now reference their own existing artwork. |
+
+## Evidence files
+
+- Food Fight download layout at 390, 768 and 1440 px is in `screenshots/redesign/food-fight-downloads-*.png`.
+- EduQuest modal at phone width is in `screenshots/redesign/eduquest-lightbox-mobile.png`.
+- The responsive build remains under the existing GitHub Pages subdirectory. Existing routes, theme controls, motion controls, résumé and inquiry form are preserved.
+
+## Source changes
+
+- `src/pages.mjs`
+- `src/projects.json`
+- `public/world.css`
+- `public/gallery.mjs`
+
+## Limits
+
+Release assets were checked by HTTP request headers and GitHub metadata. The installers were not executed and their byte digests were not independently recomputed. Food Fight's authentic screenshots still require a verified demo or app session with synthetic data. The current hero uses official release artwork with a visible caption. No deployment, field performance measurement, full accessibility certification or real-device testing was performed in this pass.
+
+## Test results
+
+- npm test built 16 pages and passed all 25 tests.
+- Playwright on Edge passed 280 route, width, and theme checks across 10 routes, 14 widths from 320 to 2560 px and both color schemes. The suite reported zero failures.
+- Focused tests at 320, 390, 768 and 1440 px checked the résumé response, Food Fight artwork ratio, Downloads deep link, keyboard expansion of SHA-256 details and horizontal overflow.
+- The EduQuest lightbox passed Enter, arrow keys, Previous, synthetic touch swipe, Escape, focus restoration and direct image navigation with JavaScript disabled.

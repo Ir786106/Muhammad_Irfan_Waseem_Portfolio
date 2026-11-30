@@ -1,0 +1,99 @@
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+
+const base = process.env.PORTFOLIO_URL || 'http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio/';
+const widths = [320, 360, 375, 390, 430, 480, 768, 1024, 1280, 1366, 1440, 1836, 1920, 2560];
+const projects = require('../src/projects.json');
+const routes = ['', 'work/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
+
+async function run() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, timeout: 40000 });
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    const failures = [];
+    page.on('pageerror', error => failures.push(error.message));
+    page.on('requestfailed', request => {
+      const reason = request.failure()?.errorText;
+      // Resizing or navigating can cancel a superseded responsive image request.
+      if (reason !== 'net::ERR_ABORTED') failures.push(reason + ' ' + request.url());
+    });
+    page.on('response', response => {
+      if (response.url().startsWith(base) && response.status() >= 400) {
+        failures.push(response.status() + ' ' + response.url());
+      }
+    });
+    page.on('console', message => {
+      if (message.type() === 'error') failures.push(message.text());
+    });
+    let checked = 0;
+    for (const route of routes) {
+      assert.equal((await page.goto(base + route)).status(), 200);
+      for (const colorScheme of ['dark', 'light']) {
+        await page.emulateMedia({ colorScheme });
+        for (const width of widths) {
+          await page.setViewportSize({ width, height: width <= 480 ? 844 : 900 });
+          const state = await page.evaluate(() => {
+            const ledge = document.querySelector('.scene-ledge');
+            const ratio = ledge?.getBoundingClientRect();
+            return {
+              overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+              broken: [...document.images].filter(image => image.complete && !image.naturalWidth).length,
+              ratio: ratio ? ratio.width / ratio.height : null
+            };
+          });
+          assert.equal(state.overflow, false, `${route} ${width} ${colorScheme} overflow`);
+          assert.equal(state.broken, 0, `${route} ${width} ${colorScheme} image load`);
+          if (state.ratio) assert.ok(Math.abs(state.ratio - 1.5) < 0.01);
+          checked++;
+        }
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const project of projects) {
+      await page.goto(base);
+      await page.getByRole('link', { name: 'Read the ' + project.title + ' case study' }).click();
+      assert.equal(page.url(), base + 'work/' + project.id + '/');
+      assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), project.title);
+      assert.equal(await page.locator('.case-header .project-cover img').evaluate(image => image.complete && image.naturalWidth > 0), true);
+    }
+    await page.goto(base);
+    const menu = page.getByRole('button', { name: 'Open navigation' });
+    await menu.click();
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert.ok(await menu.evaluate(element => document.activeElement === element));
+    await page.locator('[data-theme-toggle]').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    await page.goto(base + 'work/');
+    await page.locator('[data-filter]').nth(1).click();
+    assert.equal(await page.locator('[data-category]:visible').count(), 1);
+    await page.locator('[data-filter]').first().click();
+    assert.equal(await page.locator('[data-category]:visible').count(), 7);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(base);
+    const pause = page.getByRole('button', { name: /Pause motion/ });
+    await pause.click();
+    assert.equal(await pause.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.hero[data-active]').count(), 0);
+    await pause.click();
+    assert.equal(await pause.getAttribute('aria-pressed'), 'false');
+    const plain = await browser.newPage({ javaScriptEnabled: false });
+    await plain.goto(base);
+    assert.ok(await plain.getByRole('heading', { level: 1 }).isVisible());
+    assert.ok(await plain.getByRole('link', { name: /Explore my work/ }).isVisible());
+    const degraded = await browser.newPage();
+    await degraded.route('**/assets/hero-ledge*.webp', route => route.abort());
+    await degraded.goto(base);
+    assert.ok(await degraded.getByRole('heading', { level: 1 }).isVisible());
+    assert.deepEqual(failures, []);
+    console.log(JSON.stringify({ checked, failures, mobileMenu: true, theme: true, filters: true,
+      pause: true, noJavaScript: true, missingDecoration: true }));
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
