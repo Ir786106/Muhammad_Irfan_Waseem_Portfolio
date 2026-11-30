@@ -1,49 +1,18 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hero-banner.webp">
-  <img src="docs/readme/hero-banner.gif" width="1200" height="400" alt="The Art of Engineering. Muhammad Irfan Waseem, Mobile and Full-Stack Developer, sitting on a boulder with a laptop.">
-</picture>
+# Muhammad Irfan Waseem | Developer Portfolio
 
-# The Art of Engineering
+**Mobile & Full-Stack Developer**
 
-**Muhammad Irfan Waseem · Mobile & Full-Stack Developer**
+I build Flutter applications and full-stack systems for food delivery, inventory management, and team collaboration. **The Art of Engineering** documents seven projects, from published software to academic work and prototypes.
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/typing-headline.webp">
-  <img src="docs/readme/typing-headline.gif" width="720" height="64" alt="Building software that solves real problems">
-</picture>
+**[Live portfolio](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)** · **[Project case studies](#project-case-studies)** · **[Résumé](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/assets/resume.pdf)** · **[Local development](#local-development)**
 
-[![Release v5.0.0](docs/readme/release.svg)](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.0.0)
-[![GitHub Pages deployment workflow](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml)
-[![MIT license](docs/readme/license.svg)](LICENSE)
+[![Build and deploy](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml) · [Release v5.0.0](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.0.0) · [MIT License](LICENSE)
 
-**[Live portfolio](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)** · **[Case studies](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/)** · **[Résumé](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/assets/resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/muhammad-irfan-waseem-48226b297/)**
+[![Desktop preview of The Art of Engineering portfolio](docs/readme/desktop.webp)](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)
 
-I build Flutter applications and full-stack business systems for ordering, inventory, and team collaboration. This portfolio pairs a cinematic landscape with seven case studies that document workflows, architecture, and the evidence behind engineering decisions.
+## Project case studies
 
-[Showcase](#showcase) · [Featured projects](#featured-projects) · [Architecture](#architecture) · [Quality checks](#quality-checks) · [Local development](#local-development) · [Releases and deployment](#releases-and-deployment)
-
-## Showcase
-
-[![Desktop homepage with the mountain scene and seated developer](docs/readme/desktop.webp)](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)
-
-| Mobile homepage | Light theme |
-| --- | --- |
-| <img src="docs/readme/mobile.webp" width="240" alt="Mobile homepage with stacked headline and mountain scene"> | <img src="docs/readme/light.webp" width="640" alt="Desktop homepage with light theme selected"> |
-
-<details>
-<summary>Play the portfolio tour</summary>
-
-![A short tour of the homepage, selected work, About, Experience, Skills and Contact](docs/readme/portfolio-tour.gif)
-
-[Theme preview GIF](docs/readme/theme-preview.gif) · [Mobile walkthrough GIF](docs/readme/mobile-preview.gif)
-
-[Static archive screenshot](docs/readme/work.webp) · [Static Food Fight screenshot](docs/readme/case.webp)
-
-</details>
-
-The site includes a theme switch, a motion pause control, and project navigation that works without JavaScript. The contact form prepares an email draft and offers a copy action.
-
-## Featured projects
+Each case study explains the problem, core workflow, engineering decisions and verification. Project maturity is listed alongside each entry.
 
 | Project | Status | Engineering focus |
 | --- | --- | --- |
@@ -54,6 +23,19 @@ The site includes a theme switch, a motion pause control, and project navigation
 | [Saqib Shop](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/saqib-shop/) | Working source repository | Flutter retail point of sale, ledgers, and PDF records |
 | [EduQuest](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/eduquest/) | Browser demo | Guest quiz workflow and an accessible application screenshot gallery |
 | [HireReady PK](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hire-ready/) | In development | AI-assisted interview and aptitude practice in its first phase |
+
+## Portfolio previews
+
+[Mobile homepage](docs/readme/mobile.webp) · [Light theme](docs/readme/light.webp) · [Project archive](docs/readme/work.webp) · [Food Fight case study](docs/readme/case.webp)
+
+<details>
+<summary>Animated previews</summary>
+
+- [Cinematic banner](docs/readme/hero-banner.gif) · [Static banner](docs/readme/hero-banner.webp)
+- [Typing headline](docs/readme/typing-headline.gif) · [Static headline](docs/readme/typing-headline.webp)
+- [Portfolio tour](docs/readme/portfolio-tour.gif) · [Theme switch](docs/readme/theme-preview.gif) · [Mobile walkthrough](docs/readme/mobile-preview.gif)
+
+</details>
 
 ## Architecture
 
@@ -78,9 +60,9 @@ flowchart LR
 | [docs/](docs/) | Audit evidence and README media |
 | [.github/workflows/](.github/workflows/) | Build, Pages deployment and publication jobs |
 
-## Quality checks
+## Testing and verification
 
-The [latest documented audit](docs/PORTFOLIO_LATEST_AUDIT.md) records 25 automated tests and 280 Edge checks across 10 routes, 14 viewport widths from 320–2560 px, and both themes. It covers keyboard interaction, reduced motion, and case-study deep links. These browser checks are separate from performance scores. Current Lighthouse scores and real-user performance measurements are unverified for this README update.
+The [latest documented audit](docs/PORTFOLIO_LATEST_AUDIT.md) records 25 automated tests and 280 Edge checks across 10 routes, 14 viewport widths from 320–2560 px, and both themes. It covers keyboard interaction, reduced motion, and case-study deep links. The audit also documents its testing limits.
 
 ## Local development
 
