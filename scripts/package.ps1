@@ -23,7 +23,7 @@ function Write-ReleaseZip($path, $base, $files) {
 $source = foreach ($directory in @('.github', 'src', 'public', 'scripts')) {
     Get-ChildItem -LiteralPath (Join-Path $root $directory) -File -Recurse -Force
 }
-$source += foreach ($file in @('.gitignore', 'package.json', 'README.md', 'CHANGELOG.md', 'DEPLOYMENT_GUIDE.md', 'LICENSE', 'ASSET_PROVENANCE.md', 'docs/PORTFOLIO_LATEST_AUDIT.md')) {
+$source += foreach ($file in @('.gitignore', 'package.json', 'Dockerfile', '.dockerignore', 'README.md', 'CHANGELOG.md', 'DEPLOYMENT_GUIDE.md', 'LICENSE', 'ASSET_PROVENANCE.md', 'docs/PORTFOLIO_LATEST_AUDIT.md')) {
     Get-Item -LiteralPath (Join-Path $root $file) -Force
 }
 $sitePath = Join-Path $output 'portfolio-v5.0.0-website.zip'

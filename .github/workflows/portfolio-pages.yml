@@ -1,5 +1,7 @@
 name: Interactive portfolio
 on:
+  push:
+    tags: ['v5.0.0']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,3 +36,52 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  publish:
+    if: github.ref == 'refs/tags/v5.0.0'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: ./scripts/package.ps1
+        shell: pwsh
+      - name: Publish versioned archives
+        run: |
+          if gh release view v5.0.0 >/dev/null 2>&1; then
+            gh release upload v5.0.0 release/*.zip release/SHA256SUMS.txt
+          else
+            gh release create v5.0.0 release/*.zip release/SHA256SUMS.txt --verify-tag --title "Portfolio v5.0.0" --notes "Cinematic static portfolio with seven engineering case studies. Includes source, the built website, and SHA-256 checksums."
+          fi
+
+  container:
+    if: github.ref == 'refs/tags/v5.0.0'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - name: Build and smoke-test the self-hosting image
+        run: |
+          docker build --tag "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0" .
+          docker run -d --name portfolio -p 127.0.0.1:8180:80 "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0"
+          curl --retry 8 --retry-connrefused --fail --silent --show-error --output /dev/null http://127.0.0.1:8180/Muhammad_Irfan_Waseem_Portfolio/work/food-fight/
+      - name: Publish to GitHub Packages
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0"
