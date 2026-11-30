@@ -1,0 +1,406 @@
+[
+  {
+    "id": "food-fight",
+    "status": "Published release · v1.8.0 stable",
+    "problem": "Restaurant orders pass between customers, kitchen staff and delivery riders.",
+    "role": "Built the Flutter ordering and fulfillment workflows with Firebase.",
+    "result": "The verified v1.8.0 stable APK and Windows installer are available. Preview v1.8.2 Build 19 is also published separately.",
+    "description": "Flutter food ordering and delivery app with customer, admin and fulfillment workflows.",
+    "tags": [
+      "Flutter",
+      "Firebase",
+      "Google Maps"
+    ],
+    "features": [
+      "Customer ordering and menu browsing",
+      "Admin restaurant and order management",
+      "Delivery and fulfillment workflows"
+    ],
+    "repo": "https://github.com/Ir786106/food-fight-app",
+    "release": "https://github.com/Ir786106/food-fight-app/releases/tag/v1.8.0",
+    "previewRelease": "https://github.com/Ir786106/food-fight-app/releases/tag/preview-1.8.2%2B19",
+    "number": "01",
+    "title": "Food Fight",
+    "type": "Mobile app",
+    "tone": "ember",
+    "symbol": "Order lifecycle",
+    "flow": [
+      "Browse & customize",
+      "Server quote",
+      "Kitchen preparation",
+      "Rider & cash settlement"
+    ],
+    "architecture": "Flutter opens the workspace associated with the signed-in role. Firebase Authentication identifies the user, Firestore rules scope client access, and Cloud Functions handle checkout, dispatch, cash collection and FCM notifications.",
+    "tradeoffs": "The backend validates the accepted total again at checkout. A repeat request with the same ID can return the existing order. Checkout supports cash on delivery. Maps, sign-in providers and notifications depend on platform configuration.",
+    "verification": "The project documents Flutter and backend tests plus a local Firebase emulator demo. The v1.8.0 release is listed for Android and Windows.",
+    "source": "https://github.com/Ir786106/food-fight-app/blob/main/docs/TESTING.md",
+    "users": "Customers, kitchen staff and delivery riders in a branch-based ordering workflow.",
+    "roles": [
+      [
+        "Customer",
+        "Choose a branch, customize an order and follow delivery progress."
+      ],
+      [
+        "Branch staff",
+        "Manage branch menus, prepare orders, assign riders and confirm cash handovers within assigned permissions."
+      ],
+      [
+        "Rider",
+        "Respond to delivery offers, confirm pickup and delivery, and record cash collection."
+      ],
+      [
+        "Super admin",
+        "Manage branches and admin accounts, configure platform settings, and review audit logs."
+      ]
+    ],
+    "releaseSource": "https://github.com/Ir786106/food-fight-app/blob/v1.8.0/README.md",
+    "releaseDate": "2026-11-09",
+    "downloads": [
+      {
+        "label": "Windows x64",
+        "format": "EXE installer",
+        "bytes": 19699619,
+        "sha256": "50a979415ee077ca006006d48428a1a400de25550cb9963b4c55e3f05ed45a04",
+        "href": "https://github.com/Ir786106/food-fight-app/releases/download/v1.8.0/FoodFight-1.8.0-Windows-x64-Setup.exe"
+      },
+      {
+        "label": "Android",
+        "format": "APK installer",
+        "bytes": 80384347,
+        "sha256": "f7de876cd96c5ae59263b7e711da375d62186cb5fc438425d39f0ef522d6d06c",
+        "href": "https://github.com/Ir786106/food-fight-app/releases/download/v1.8.0/FoodFight_v1.8.0_release.apk"
+      }
+    ],
+    "security": "Checkout is validated by Cloud Functions. Firestore rules scope client access by role and branch.",
+    "nextStep": "Extend device and staging coverage for notifications, sign-in and fulfillment.",
+    "dataModel": "Branch menu, order, rider assignment and cash settlement records live in Firestore.",
+    "integration": "The documented checkout callable uses a stable request ID and confirmed price. A retry can return the original order and changed pricing requires confirmation.",
+    "technicalSource": "https://github.com/Ir786106/food-fight-app/blob/main/docs/API.md",
+    "proof": {
+      "heading": "The same checkout can be retried without duplicating the order",
+      "summary": "The server rechecks the confirmed price and uses a stable request ID so an identical retry can return the original order.",
+      "diagramTitle": "Checkout and fulfillment",
+      "layers": [
+        [
+          "Flutter cart",
+          "Collect the order and customer confirmation"
+        ],
+        [
+          "Checkout callable",
+          "Reprice the order and handle repeat requests"
+        ],
+        [
+          "Order + receipt",
+          "Track fulfillment and cash handover"
+        ]
+      ],
+      "verification": "The repository’s testing notes report 4 checkout tests, 15 Firestore emulator checks and 18 focused Flutter tests. The checkout unit suite uses a transaction substitute. Device delivery, provider-backed sign-in and a clean full suite remain separate release checks.",
+      "references": [
+        {
+          "label": "Checkout and lifecycle contracts",
+          "href": "https://github.com/Ir786106/food-fight-app/blob/806898ba69b11ef68882ba6854d30842d91d2b9e/docs/API.md"
+        },
+        {
+          "label": "Reported test results",
+          "href": "https://github.com/Ir786106/food-fight-app/blob/806898ba69b11ef68882ba6854d30842d91d2b9e/docs/TESTING.md"
+        }
+      ]
+    }
+  },
+  {
+    "id": "millx-erp",
+    "status": "Academic final-year project",
+    "problem": "Rice-industry operations need linked procurement, processing, inventory and sales records.",
+    "role": "Developed a Flutter supply-chain interface with Firebase and role-based modules.",
+    "result": "The public source documents the operating workflows. Commercial deployment and adoption are unverified.",
+    "description": "Rice-industry ERP covering paddy procurement, inventory, processing, orders and logistics. The source repository uses the earlier Ittehad Food Industries name.",
+    "tags": [
+      "Flutter",
+      "Firebase",
+      "Supply Chain"
+    ],
+    "features": [
+      "Paddy procurement and supplier records",
+      "Factory processing and rice inventory",
+      "Role-based logistics and sales reporting"
+    ],
+    "repo": "https://github.com/Ir786106/itthad_food_industries",
+    "number": "02",
+    "title": "MillX ERP",
+    "type": "Enterprise system",
+    "tone": "moss",
+    "symbol": "Rice supply chain",
+    "flow": [
+      "Paddy intake",
+      "Processing batches",
+      "Finished inventory",
+      "Sales & logistics"
+    ],
+    "architecture": "The Flutter package manifest lists Provider, Firebase Authentication, Cloud Firestore, Firebase Storage and Supabase. The project documentation describes admin, supplier, customer and logistics workflows.",
+    "tradeoffs": "The academic project brings separate inventory and delivery steps into a common workflow. Quality inspection, financial reporting and broader enterprise coverage are described in the project documentation. End-to-end coverage and production adoption are unverified.",
+    "verification": "The earlier portfolio identifies MillX as the academic project backed by the Ittehad Food Industries repository. A standalone production release was not established.",
+    "source": "https://github.com/Ir786106/itthad_food_industries/blob/main/README.md",
+    "users": "Rice-mill operators, suppliers, customers and logistics staff, as described in the project documentation.",
+    "security": "Firebase Authentication and separate operational workspaces are documented. End-to-end role and permissions testing remains open.",
+    "nextStep": "Validate inspection, batch traceability and reporting with representative mill workflows.",
+    "dataModel": "The domain model covers paddy intake, processing batches, finished inventory and customer orders. Quality and reporting scope is documented separately from completed functionality.",
+    "integration": "The Flutter manifest declares Firebase Authentication, Firestore, Firebase Storage and Supabase.",
+    "technicalSource": "https://github.com/Ir786106/itthad_food_industries/blob/main/pubspec.yaml",
+    "proof": {
+      "heading": "Quality approval connects procurement to finance",
+      "summary": "The inspection screen requires a positive purchase price and a payment mode before calling the procurement approval service.",
+      "diagramTitle": "Rice processing and procurement",
+      "layers": [
+        [
+          "QC approval",
+          "Capture purchase price and payment mode"
+        ],
+        [
+          "Raw paddy stock",
+          "Processing service reads and updates quantities"
+        ],
+        [
+          "Milling batches",
+          "Batch records carry processing status"
+        ]
+      ],
+      "verification": "The Flutter inspection screen and Firestore processing service were reviewed. Live processing and end-to-end permissions remain unverified. The expanded 20-module and 142-report specification is planned scope.",
+      "references": [
+        {
+          "label": "Quality approval screen",
+          "href": "https://github.com/Ir786106/itthad_food_industries/blob/1e34c0a0ede9cfb76d7c34ae6bb8609f5cf0a12e/lib/screens/admin/inventory/quality_control_screen.dart"
+        },
+        {
+          "label": "Processing and stock service",
+          "href": "https://github.com/Ir786106/itthad_food_industries/blob/1e34c0a0ede9cfb76d7c34ae6bb8609f5cf0a12e/lib/services/processing_service.dart"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mandi-pro-erp",
+    "status": "Working source repository",
+    "problem": "Grain-market businesses need digital records for stock, trade and finance.",
+    "role": "Built a cross-platform Flutter ERP interface backed by Firebase.",
+    "result": "The public repository includes stock, purchase, sales, party ledger, role and reporting workflows.",
+    "description": "Flutter and Firebase ERP for grain inventory, purchases, sales and ledgers.",
+    "tags": [
+      "Flutter",
+      "Firebase",
+      "ERP"
+    ],
+    "features": [
+      "Inventory and stock management",
+      "Purchase and sales entries",
+      "Customer, supplier and cash ledgers"
+    ],
+    "repo": "https://github.com/Ir786106/mandi-pro-erp",
+    "number": "03",
+    "title": "Mandi Pro ERP",
+    "type": "Enterprise system",
+    "tone": "sand",
+    "symbol": "Grain market records",
+    "flow": [
+      "Record purchase",
+      "Update stock",
+      "Record sale",
+      "Review ledgers"
+    ],
+    "architecture": "Flutter screens use GetX controllers and Firebase services. Cloud Firestore stores product, party, purchase, sale, ledger and inventory records. Firebase Authentication identifies staff and Firebase Storage supports backups.",
+    "tradeoffs": "The project describes owner, accountant, cashier and viewer roles. Purchase and sale workflows link stock, ledger and party balances. Offline mode and multi-branch support are listed as future work.",
+    "verification": "The public README documents workflows and build instructions. Commercial deployment and operational results are unverified.",
+    "source": "https://github.com/Ir786106/mandi-pro-erp/blob/main/README.md",
+    "users": "Grain traders and the staff responsible for purchasing, stock, sales and bookkeeping.",
+    "security": "The project documents four staff roles and restricts restore to owners. Balance invariants need environment-specific verification.",
+    "nextStep": "Offline operation and multi-branch support are roadmap items.",
+    "dataModel": "Firestore records cover products, parties, purchases, sales, ledgers and stock movement. The README describes purchase and sale flows that update stock and party balances.",
+    "integration": "Flutter uses GetX and Firebase services for staff identity, records and backups.",
+    "technicalSource": "https://github.com/Ir786106/mandi-pro-erp/blob/main/README.md",
+    "proof": {
+      "heading": "A recorded trade updates stock and party balances together",
+      "summary": "Purchase and sale controllers queue Firestore writes for the trade, stock movement and supplier or customer balance before committing the batch.",
+      "diagramTitle": "Trade and inventory writes",
+      "layers": [
+        [
+          "Purchase or sale",
+          "Calculate invoice and balance impact"
+        ],
+        [
+          "Firestore batch",
+          "Queue transaction, stock and party writes"
+        ],
+        [
+          "Ledger and stock",
+          "Record the trade and inventory movement"
+        ]
+      ],
+      "verification": "Source review confirmed the controller write paths and an early return when the stock-out check fails. Concurrent stock correctness, ledger reconciliation and financial compliance were not independently validated.",
+      "references": [
+        {
+          "label": "Purchase write path",
+          "href": "https://github.com/Ir786106/mandi-pro-erp/blob/aa6d9c20c679eeb2bc0220ec7f2f6705102646bb/lib/controllers/purchase_controller.dart"
+        },
+        {
+          "label": "Sale write path",
+          "href": "https://github.com/Ir786106/mandi-pro-erp/blob/aa6d9c20c679eeb2bc0220ec7f2f6705102646bb/lib/controllers/sale_controller.dart"
+        }
+      ]
+    }
+  },
+  {
+    "id": "teamsync",
+    "status": "Working prototype",
+    "problem": "Teams need workspace isolation, assigned tasks and project visibility.",
+    "role": "Developed the MERN and TypeScript project structure and product workflows.",
+    "result": "The repository provides authentication, workspaces, projects, tasks, roles and filtering.",
+    "description": "A TypeScript multi-tenant MERN platform for workspaces and project tracking.",
+    "tags": [
+      "TypeScript",
+      "MERN",
+      "Mongoose"
+    ],
+    "features": [
+      "Google and email authentication",
+      "Multi-workspace and role management",
+      "Projects, tasks and analytics"
+    ],
+    "repo": "https://github.com/Ir786106/teamsync-saas",
+    "number": "04",
+    "title": "TeamSync SaaS",
+    "type": "Web app",
+    "tone": "slate",
+    "symbol": "Workspace collaboration",
+    "flow": [
+      "Create workspace",
+      "Invite team",
+      "Assign tasks",
+      "Review progress"
+    ],
+    "architecture": "React and TypeScript provide the client. An Express API and MongoDB through Mongoose implement the workspace data model, with session-based authentication and roles documented in the repository.",
+    "tradeoffs": "Owner, admin and member roles model different responsibilities. The README documents transactions for multi-document writes. Notifications, timelines and billing are on the roadmap.",
+    "verification": "The public repository documents local setup for the prototype. Production deployment and usage metrics are unverified.",
+    "source": "https://github.com/Ir786106/teamsync-saas/blob/main/README.md",
+    "users": "Teams that need workspace-level access, project tracking and task assignment.",
+    "security": "The README describes cookie sessions and workspace roles. Independent tenant isolation testing remains open.",
+    "nextStep": "Real-time notifications, timelines and billing are roadmap items.",
+    "dataModel": "Workspace membership, projects and tasks form the collaboration model. Tasks carry status, priority and assignment information.",
+    "integration": "The React client uses an Express API, backed by MongoDB and Mongoose. The repository documents session cookies and Mongoose transactions.",
+    "technicalSource": "https://github.com/Ir786106/teamsync-saas/blob/main/README.md",
+    "proof": {
+      "heading": "Workspace membership gates workspace reads",
+      "summary": "Express controllers look up the requester’s workspace membership before returning workspace data. Task records reference both a workspace and a project.",
+      "diagramTitle": "Workspace authorization and task ownership",
+      "layers": [
+        [
+          "Express route",
+          "Identify user and validate workspace ID"
+        ],
+        [
+          "Membership check",
+          "Read the role before workspace data"
+        ],
+        [
+          "Task model",
+          "Link each task to project and workspace"
+        ]
+      ],
+      "verification": "Source review confirmed membership checks on the reviewed workspace reads and the Mongoose task links. Full tenant isolation, concurrent changes and production operations remain unverified.",
+      "references": [
+        {
+          "label": "Workspace controller",
+          "href": "https://github.com/Ir786106/teamsync-saas/blob/324e7fab904f2b136bac31800c9c6337f13e00fe/backend/src/controllers/workspace.controller.ts"
+        },
+        {
+          "label": "Task schema",
+          "href": "https://github.com/Ir786106/teamsync-saas/blob/324e7fab904f2b136bac31800c9c6337f13e00fe/backend/src/models/task.model.ts"
+        }
+      ]
+    }
+  },
+  {
+    "id": "saqib-shop",
+    "title": "Saqib Shop",
+    "type": "Business software",
+    "status": "Working source repository",
+    "description": "Flutter point-of-sale and digital ledger for retail businesses.",
+    "repo": "https://github.com/Ir786106/saqib_shop",
+    "tags": [
+      "Flutter",
+      "Firebase"
+    ],
+    "additional": true,
+    "problem": "Small retailers using paper registers need a consistent way to track sales, outstanding balances and daily cash.",
+    "users": "Retail shop owners who record sales and customer or supplier balances.",
+    "role": "Developed the Flutter application.",
+    "flow": [
+      "Record retail transactions and party balances.",
+      "Review sales, purchases and profit or loss from the financial overview.",
+      "Generate invoices and financial reports."
+    ],
+    "architecture": "Flutter and GetX organize the app. Firebase Authentication and Cloud Firestore handle accounts and synchronized records, with PDF and printing packages for documents.",
+    "verification": "The public README describes the modules and stack. Store rollout and commercial outcomes have not been verified."
+  },
+  {
+    "id": "eduquest",
+    "title": "EduQuest",
+    "type": "Web app",
+    "status": "Browser demo",
+    "description": "Subject selection and timed quiz practice with a guest entry point.",
+    "repo": "https://github.com/Ir786106/Quiz-game",
+    "tags": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "additional": true,
+    "media": [{
+      "file": "eduquest-home.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "EduQuest guest home screen with subject and game mode summaries",
+      "caption": "Guest entry"
+    }, {
+      "file": "eduquest-subjects.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Subject choices in EduQuest",
+      "caption": "Subject selection"
+    }, {
+      "file": "eduquest-modes.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "Quiz mode choices in EduQuest",
+      "caption": "Quiz mode selection"
+    }],
+    "problem": "Learners need a simple way to choose a subject and practice under time limits.",
+    "users": "Students practicing quiz questions through a browser.",
+    "flow": [
+      "Start a guest session.",
+      "Choose a subject and game mode.",
+      "Practice questions in a timed quiz."
+    ],
+    "architecture": "The browser demo uses HTML, CSS and JavaScript. The captured guest homepage shows the entry point and available modes.",
+    "verification": "Application captures document guest entry, subject selection and quiz mode selection. Learning outcomes have not been measured."
+  },
+  {
+    "id": "hire-ready",
+    "title": "HireReady PK",
+    "type": "AI project",
+    "status": "In development",
+    "description": "Interview and aptitude practice with an AI-assisted question workflow.",
+    "repo": "https://github.com/Ir786106/ai-interview-pro",
+    "tags": [
+      "TypeScript",
+      "Gemini"
+    ],
+    "additional": true,
+    "problem": "Candidates need a structured way to practice technical and aptitude questions before interviews.",
+    "users": "Developers and other technology candidates preparing for interviews.",
+    "flow": [
+      "Use the quiz or aptitude stage.",
+      "Practice with AI-assisted questions."
+    ],
+    "architecture": "The README describes a Next.js frontend and an Express TypeScript API in a pnpm monorepo. The first phase lists Gemini-assisted quiz and aptitude stages.",
+    "verification": "Public documentation separates the first phase from planned coding, video, and HR stages. No production deployment is claimed."
+  }
+]
