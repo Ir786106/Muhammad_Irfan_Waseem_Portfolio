@@ -121,7 +121,7 @@ function layout({title, description, route = '', root = './', body, data, hasGal
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(pageTitle)}</title>
 <meta name="description" content="${escape(description)}">
-<meta name="theme-color" content="#F2F0E9">
+<meta name="theme-color" content="#F3EFE5">
 ${missing ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escape(pageTitle)}">
@@ -211,7 +211,7 @@ export function home(projects) {
 <div class="hero-world" aria-hidden="true">
   <picture class="hero-land"><source media="(max-width: 700px)" srcset="./assets/dawn-mobile.webp"><img src="./assets/dawn.webp" srcset="./assets/dawn-1280.webp 1280w, ./assets/dawn.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high"></picture>
   <picture class="hero-land hero-near"><source media="(max-width: 700px)" srcset="./assets/dawn-mobile.webp"><img src="./assets/dawn.webp" srcset="./assets/dawn-1280.webp 1280w, ./assets/dawn.webp 1536w" sizes="100vw" width="1536" height="1024" alt=""></picture>
-  <div class="hero-mist"></div><span class="opening-leaf"></span><div class="hero-ink" aria-hidden="true"></div>
+  <div class="hero-mist"></div><span class="ink-disc"></span><span class="ink-bough"></span><span class="opening-leaf"></span><div class="hero-ink" aria-hidden="true"></div>
     <div class="hero-vignette"></div>
 </div>
 <div class="hero-content shell"><div class="seated-scene" aria-hidden="true"><img class="scene-ledge" src="./assets/hero-ledge.webp" srcset="./assets/hero-ledge-480.webp 480w, ./assets/hero-ledge-640.webp 640w, ./assets/hero-ledge.webp 960w" sizes="(max-width: 580px) 92vw, (max-width: 820px) 544px, 39vw" width="960" height="640" alt=""><div class="scene-ground-shadow"></div><div class="figure-rig" data-character>
@@ -220,6 +220,7 @@ export function home(projects) {
     <img class="figure-blink" src="./assets/cinema-blink.svg" alt="" width="560" height="700">
   </div></div>
 <div class="hero-copy">
+<p class="eyebrow ink-signature">The Art of Engineering</p>
 <h1 id="hero-title">Building software that <em>solves real problems.</em></h1>
 <div class="hero-credit"><span class="hero-name">${escape(owner)}</span><span>${escape(role)}</span></div><p class="hero-description">${escape(summary)}</p>
 <div class="hero-actions"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button" href="./assets/resume.pdf">View résumé ${arrow}</a><a class="button" href="#contact">Contact me <span aria-hidden="true">↓</span></a></div>
@@ -227,7 +228,7 @@ export function home(projects) {
 <div class="hero-bottom shell"><button type="button" class="intro-skip" data-skip-intro hidden>Skip intro</button><button type="button" class="intro-skip motion-button" data-pause-motion hidden aria-pressed="false">Pause motion</button><a href="#work">Continue to selected work <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="craft-chapter" id="work" aria-labelledby="work-title">
-<div class="chapter-opening" data-chapter><img class="chapter-land" src="./assets/craft.webp" width="1536" height="512" loading="lazy" alt=""><div class="shell chapter-copy"><h2 id="work-title">Selected work.</h2><p>Four projects in mobile ordering, grain operations and team collaboration.</p><a href="./work/" class="button">Browse project archive</a></div></div>
+<div class="chapter-opening ink-divider" data-chapter><img class="chapter-land" src="./assets/craft.webp" width="1536" height="512" loading="lazy" alt=""><div class="shell chapter-copy"><h2 id="work-title">Selected work.</h2><p>Four projects in mobile ordering, grain operations and team collaboration.</p><a href="./work/" class="button">Browse project archive</a></div></div>
 <div class="shell craft-work">${cards(projects.filter(project => !project.additional),'./')}</div></section>
 <section class="section about" id="about" aria-labelledby="about-title"><div class="shell about-layout"><figure class="about-portrait"><img src="./assets/about-portrait.webp" width="640" height="800" loading="lazy" alt="${escape(owner)} seated in a dark denim jacket"></figure><div class="about-copy"><p class="eyebrow">About</p><h2 id="about-title">The person behind the code.</h2><p class="lead">${escape(bio)}</p><p>I’m interested in the decisions behind an interface, from retry-safe checkout to coordinating inventory and account updates. I’m studying backend architecture and application security alongside my project work.</p><a class="button" href="./${resume}">View résumé ${arrow}</a> <a class="button" href="#contact">Contact me <span aria-hidden="true">↓</span></a></div></div></section>
 <section class="section shell split" id="experience" aria-labelledby="experience-title">
@@ -236,7 +237,7 @@ export function home(projects) {
 <section class="section shell split craft-skills" id="skills" aria-labelledby="skills-title"><div><p class="eyebrow">Capabilities</p><h2 id="skills-title">My toolkit.</h2></div><dl class="toolkit">${toolkit.map(([title, tools, id, evidenceName, glyph]) => `<div><dt>${icon(glyph)} ${escape(title)}</dt><dd>${chips(tools)}<a href="./work/${id}/">${escape(evidenceName)} ${arrow}</a></dd></div>`).join("")}</dl></section>
 <section class="section shell" aria-labelledby="method-title"><p class="eyebrow">Approach</p><h2 id="method-title">How I build.</h2><ol class="process">${process.map(([label, detail, glyph]) => `<li><strong>${icon(glyph)} ${escape(label)}</strong><span>${escape(detail)}</span></li>`).join("")}</ol></section>
 <section class="section shell split more"><div><p class="eyebrow">More work</p><h2>Beyond the case studies.</h2></div><div class="additional-work">${archiveRows(projects.filter(project => project.additional),'./')}<a class="button" href="${github}?tab=repositories">All GitHub repositories ${arrow}</a></div></section>
-<section class="contact" id="contact" aria-labelledby="contact-title" data-contact-scene>
+<section class="contact ink-divider" id="contact" aria-labelledby="contact-title" data-contact-scene>
 <img class="contact-land" src="./assets/connection.webp" width="1536" height="512" loading="lazy" alt="">
 <div class="shell contact-layout"><div class="contact-copy"><h2 id="contact-title">Let’s build something meaningful.</h2>
 <p>Have a project in mind, a development opportunity, or a question about my work? Tell me what you’re building.</p>

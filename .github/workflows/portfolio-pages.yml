@@ -8,6 +8,8 @@ on:
       - 'src/**'
       - 'public/**'
       - 'scripts/build.mjs'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +30,7 @@ jobs:
           BASE_PATH: /Muhammad_Irfan_Waseem_Portfolio/
       - run: npm run check
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           path: dist
   deploy:

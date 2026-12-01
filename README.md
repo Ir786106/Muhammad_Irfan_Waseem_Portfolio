@@ -99,3 +99,7 @@ Muhammad Irfan Waseem studies Computer Science at COMSATS University Islamabad, 
 Code is distributed under the [MIT License](LICENSE). See [asset provenance](ASSET_PROVENANCE.md) for the portfolio imagery.
 
 [![The Art of Engineering · Explore the live portfolio](docs/readme/footer.svg)](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)
+
+## Ink and paper redesign
+
+See the [design review, before/after screenshots and verification](docs/ink-review/README.md) for the proposed Japanese ink-wash direction.
