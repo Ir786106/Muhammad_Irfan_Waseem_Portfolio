@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com; style-src 'self'; connect-src http://127.0.0.1:9199 http://127.0.0.1:8189; base-uri 'none'; form-action 'none'">
+  <title>Portfolio project admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><p>Local Firebase emulator</p><h1>Project admin</h1></header>
+    <p id="status" role="status">Connecting to the local emulator…</p>
+    <form id="login" hidden>
+      <h2>Administrator sign-in</h2>
+      <label>Email <input type="email" name="email" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <button>Sign in</button>
+    </form>
+    <section id="dashboard" aria-label="Manage projects" hidden>
+      <div class="toolbar"><h2>Projects</h2><button type="button" id="logout">Sign out</button></div>
+      <div class="toolbar">
+        <label>Search projects <input type="search" id="query"></label>
+        <label>Status <select id="filter"><option value="">All statuses</option><option>draft</option><option>published</option><option>archived</option></select></label>
+        <button type="button" id="new-project">New project</button>
+      </div>
+      <ul id="projects" aria-label="Project records"></ul>
+      <form id="editor" hidden>
+        <h2 id="editor-title">Project details</h2>
+        <label>URL slug <input name="slug" maxlength="64" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required></label>
+        <label>Title <input name="title" maxlength="100" required></label>
+        <label>Summary <textarea name="summary" maxlength="600" rows="4" required></textarea></label>
+        <label>Display order <input name="displayOrder" type="number" min="0" max="9999" required></label>
+        <label class="checkbox"><input name="featured" type="checkbox"> Featured project</label>
+        <div class="toolbar">
+          <button type="submit" id="save">Save</button>
+          <button type="button" id="publish">Publish</button>
+          <button type="button" id="archive">Archive</button>
+          <button type="button" id="restore">Restore to draft</button>
+          <button type="button" id="close-editor">Close editor</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -18,6 +18,10 @@ const pages = new Map([
 
 await rm(output, { recursive: true, force: true });
 await cp(new URL('../public/', import.meta.url), output, { recursive: true });
+if (process.env.PORTFOLIO_LOCAL_CMS === '1') {
+  await cp(new URL('../cms/admin/', import.meta.url), new URL('admin/', output), { recursive: true });
+  await cp(new URL('../cms/projects.mjs', import.meta.url), new URL('projects.mjs', output));
+}
 for (const [name, html] of pages) {
   const file = new URL(name, output);
   await mkdir(new URL('./', file), { recursive: true });

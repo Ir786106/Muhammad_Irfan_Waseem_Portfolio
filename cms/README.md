@@ -21,6 +21,28 @@ The rule test uses synthetic accounts and a demo project ID. The two emulators l
 - Every edit increments the revision and writes a server timestamp. Call nextRevision inside a transaction after loading the current record to identify stale edits. Archived records must return to draft before being published again.
 - The collection contains public-facing metadata. Private contact messages and account data must stay outside it.
 
+## Local project dashboard
+
+In a first terminal, start the emulators:
+
+```powershell
+firebase emulators:start --only auth,firestore --project demo-portfolio-cms
+```
+
+In a second terminal, create a synthetic administrator and build the optional dashboard:
+
+```powershell
+node cms/demo-account.mjs --create-admin
+$env:PORTFOLIO_LOCAL_CMS = '1'
+npm run build
+$env:PORTFOLIO_PREVIEW_PORT = '8187'
+npm run preview
+```
+
+Open [the local admin dashboard](http://127.0.0.1:8187/Muhammad_Irfan_Waseem_Portfolio/admin/) and sign in with the generated emulator credentials. The dashboard loads the pinned modular Firebase SDK, keeps the Auth session in memory, and uses transactions for revision-checked saves. It includes search, status filtering, publish, archive and restore.
+
+With the dashboard preview running and Playwright available, run `node cms/admin-browser-check.mjs` while the emulators are running.
+
 ## Hosting status
 
-The admin interface, hosted Firebase connection, image repository integration, full case-study schema and publishing bridge to static routes remain pending. Confirm the intended Firebase project, administrator UID and approved GitHub image repository before hosting. The preview and production builds use the existing static content.
+The dashboard is an opt-in local build. Hosted Firebase connection, image repository integration, full case-study schema and publishing bridge to static routes remain pending. Confirm the intended Firebase project, administrator UID and approved GitHub image repository before hosting. The preview and production builds use the existing static content.
