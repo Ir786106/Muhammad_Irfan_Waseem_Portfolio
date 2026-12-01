@@ -357,3 +357,5 @@ html { scroll-padding-top:5.25rem; }
 
 html[data-menu-open] { overflow:hidden; }
 @media (max-width:820px) { .header :is(.icon-button,[data-menu]) { min-height:44px; min-width:44px; } }
+
+.project-cover[data-screenshot] img { object-fit:contain; background:var(--surface); }

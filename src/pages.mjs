@@ -183,8 +183,11 @@ function releaseArtwork(root) {
 function projectVisual(project, root, { linked = false, priority = false } = {}) {
   const title = escape(project.title);
   const source = root + 'assets/' + escape(project.id) + '-editorial';
-  const cover = `<img src="${source}.webp" srcset="${source}-480.webp 480w, ${source}.webp 960w" sizes="${priority ? '(max-width: 600px) 92vw, 1200px' : '(max-width: 700px) 92vw, 48vw'}" width="960" height="540" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} alt="">`;
-  return `<figure class="project-visual project-cover">${linked ? `<a href="${root}work/${project.id}/" aria-label="Read the ${title} case study">${cover}</a>` : cover}<figcaption>Concept artwork · ${title}</figcaption></figure>`;
+  const loading = priority ? 'fetchpriority="high"' : 'loading="lazy"';
+  const cover = project.cover
+    ? `<img src="${root}assets/${escape(project.cover.file)}" width="${project.cover.width}" height="${project.cover.height}" ${loading} alt="${escape(linked ? '' : project.cover.alt)}">`
+    : `<img src="${source}.webp" srcset="${source}-480.webp 480w, ${source}.webp 960w" sizes="${priority ? '(max-width: 600px) 92vw, 1200px' : '(max-width: 700px) 92vw, 48vw'}" width="960" height="540" ${loading} alt="">`;
+  return `<figure class="project-visual project-cover"${project.cover?.caption === 'Application screenshot' ? ' data-screenshot' : ''}>${linked ? `<a href="${root}work/${project.id}/" aria-label="Read the ${title} case study">${cover}</a>` : cover}<figcaption>${escape(project.cover?.caption ?? 'Concept artwork')} · ${title}</figcaption></figure>`;
 }
 
 function projectMedia(project, root) {
@@ -293,7 +296,7 @@ export function study(project, next, previous) {
     description: project.description,
     route: `work/${project.id}/`,
     hasGallery: Boolean(project.media),
-    socialImage: evidence[project.id] || { file: project.id + "-editorial.webp", width: 960, height: 540, alt: project.title + " concept artwork" },
+    socialImage: evidence[project.id] || project.cover || { file: project.id + "-editorial.webp", width: 960, height: 540, alt: project.title + " concept artwork" },
     root,
     data: { '@type': 'SoftwareApplication', name: project.title, description: project.description, url: origin + 'work/' + project.id + '/', sameAs: [project.repo] },
     body: `<article class="shell case-study editorial-study">

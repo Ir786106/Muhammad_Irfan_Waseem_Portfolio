@@ -57,6 +57,18 @@ Remove-Item Env:PORTFOLIO_CMS_SNAPSHOT
 
 The export queries only public published documents and requires a new output path. For an approved hosted Firebase project, replace `--emulator` with `--project PROJECT_ID`. The build accepts edits to title, summary, sorting and featured placement. Source evidence, repository URLs, canonical URLs, and case study content still come from Git. Create and review new routes in source before publishing their metadata. Archiving withdraws the CMS edit from a subsequent export, so a rebuild restores the committed case study metadata for that slug.
 
+## GitHub artwork
+
+Add approved still WebP files to `public/assets/` in this same portfolio repository. Review the artwork and its provenance before publishing the commit. Record the full commit SHA, file name, SHA-256 digest, alternative text, and caption category in a version 1 manifest. Use [the example](artwork.example.json) as a template.
+
+```powershell
+$env:PORTFOLIO_GITHUB_ARTWORK = 'cms/artwork.example.json'
+npm run build
+Remove-Item Env:PORTFOLIO_GITHUB_ARTWORK
+```
+
+The example uses an authentic EduQuest screenshot pinned to a public commit. The build checks the image format, dimensions, size and hash, then serves the verified bytes from the portfolio's own assets directory. An artwork manifest can be used with a published content snapshot in the same build. Builds without a manifest retain the repository's editorial covers. Food Fight's official release artwork remains the primary case-study image even when a selected-work cover override is supplied.
+
 ## Hosting status
 
-The dashboard is an opt-in local build. The snapshot path is opt-in and the default build uses the committed project data. Hosted Firebase connection, image repository integration and the full case-study schema remain pending. Confirm the intended Firebase project, administrator UID and approved GitHub image repository before hosting. The preview and production builds use the existing static content.
+The dashboard is an opt-in local build. The snapshot path is opt-in and the default build uses the committed project data. Hosted Firebase connection and the full case-study schema remain pending. Confirm the intended Firebase project, administrator UID and approved GitHub image repository before hosting. The preview and production builds use the existing static content.

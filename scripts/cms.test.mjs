@@ -52,3 +52,28 @@ test('a promoted archive case study renders without inventing engineering eviden
   const markup = home(projects);
   assert.match(markup, /class="project-row" data-category="Web app">\s*<header class="project-title"><h3><a href="\.\/work\/eduquest\/">EduQuest CMS title/);
 });
+
+test('GitHub artwork accepts a pinned, verified WebP and rejects unapproved entries', async () => {
+  const { resolveProjectArtwork } = await import('../cms/github-artwork.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const sample = JSON.parse(await readFile(new URL('../cms/artwork.example.json', import.meta.url), 'utf8'));
+  const bytes = await readFile(new URL('../public/assets/eduquest-home.webp', import.meta.url));
+  const [entry] = sample.covers;
+  let requests = 0;
+  const fetcher = (url, options) => {
+    requests++;
+    assert.match(url, /^https:\/\/raw\.githubusercontent\.com\/Ir786106\/Muhammad_Irfan_Waseem_Portfolio\/[a-f0-9]{40}\/public\/assets\/eduquest-home\.webp$/);
+    assert.equal(options.redirect, 'error');
+    return new Response(bytes);
+  };
+  const baseline = [{ id: 'eduquest' }, { id: 'food-fight' }];
+  const result = await resolveProjectArtwork(baseline, sample, fetcher);
+  assert.equal(result.projects[0].cover.caption, 'Application screenshot');
+  assert.equal(result.projects[0].cover.width, 1280);
+  assert.equal(result.projects[0].cover.height, 800);
+  assert.equal(result.projects[1], baseline[1]);
+  assert.deepEqual([...result.images.values()], [bytes]);
+  await assert.rejects(resolveProjectArtwork(baseline, { version: 1, covers: [{ ...entry, file: '../../a.webp' }] }, fetcher), /Invalid/);
+  assert.equal(requests, 1);
+  await assert.rejects(resolveProjectArtwork(baseline, { version: 1, covers: [{ ...entry, sha256: '0'.repeat(64) }] }, fetcher), /hash mismatch/);
+});

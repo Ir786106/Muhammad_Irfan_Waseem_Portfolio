@@ -3,13 +3,18 @@ import { fileURLToPath } from 'node:url';
 import { home, work, study, notFound, redirect } from '../src/pages.mjs';
 import { legacy, origin } from '../src/config.mjs';
 import { applyPublishedSnapshot } from '../cms/published.mjs';
+import { resolveProjectArtwork } from '../cms/github-artwork.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const baseline = JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'));
 const snapshotPath = process.env.PORTFOLIO_CMS_SNAPSHOT;
-const projects = snapshotPath
+const content = snapshotPath
   ? applyPublishedSnapshot(baseline, JSON.parse(await readFile(snapshotPath, 'utf8')))
   : baseline;
+const artworkPath = process.env.PORTFOLIO_GITHUB_ARTWORK;
+const { projects, images } = artworkPath
+  ? await resolveProjectArtwork(content, JSON.parse(await readFile(artworkPath, 'utf8')))
+  : { projects: content, images: [] };
 const pages = new Map([
   ['index.html', home(projects)],
   ['work/index.html', work(projects)],
@@ -23,6 +28,7 @@ const pages = new Map([
 
 await rm(output, { recursive: true, force: true });
 await cp(new URL('../public/', import.meta.url), output, { recursive: true });
+for (const [file, bytes] of images) await writeFile(new URL('assets/' + file, output), bytes);
 if (process.env.PORTFOLIO_LOCAL_CMS === '1') {
   await cp(new URL('../cms/admin/', import.meta.url), new URL('admin/', output), { recursive: true });
   await cp(new URL('../cms/projects.mjs', import.meta.url), new URL('projects.mjs', output));

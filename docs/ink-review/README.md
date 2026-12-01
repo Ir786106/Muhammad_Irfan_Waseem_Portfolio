@@ -41,6 +41,6 @@ These local timings are not Lighthouse scores or field data. Each sample finishe
 
 ## Open items
 
-Project metadata rules and emulator tests are documented in the [CMS foundations](../../cms/README.md). The role-protected project dashboard runs on local emulators. Hosting and GitHub RAW image management remain outstanding. The current V5 repository has no Firebase configuration. Confirm the target project, administrator UID and approved image repository before connecting the public portfolio to hosted content. The static portfolio remains the source of project data.
+Project metadata rules and emulator tests are documented in the [CMS foundations](../../cms/README.md). The role-protected project dashboard runs on local emulators. An opt-in GitHub RAW artwork manifest is available for the portfolio repository. Hosted Firebase configuration remains outstanding. The current V5 repository has no Firebase configuration. Confirm the target project, administrator UID and approved image repository before connecting the public portfolio to hosted content. The static portfolio remains the source of project data.
 
 Full Figma desktop, tablet, and mobile layouts, browser coverage beyond Edge, and a current Lighthouse report remain outstanding. Keep the redesign on its review branch until the required review. If approved later, revert the merge and redeploy the prior revision to roll back.

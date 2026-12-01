@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "covers": [
+    {
+      "alt": "EduQuest guest home screen with subject and game mode summaries",
+      "caption": "Application screenshot",
+      "sha256": "835af9e059c8d8a5e6d6f50182be8a4438db13875160be335e8d0b3b46cb8a9b",
+      "file": "eduquest-home.webp",
+      "commit": "5453307b30b382424eda8a6a59a8dcd643d919f1",
+      "id": "eduquest"
+    }
+  ]
+}
