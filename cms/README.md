@@ -1,0 +1,26 @@
+# Firebase CMS foundations
+
+The current site still builds from src/projects.json. This first CMS slice defines a project metadata collection and access policy that can be tested with the Firebase Local Emulator Suite.
+
+## Run checks
+
+Install the Firebase CLI and a Java runtime supported by its Firestore emulator. From the repository root, run:
+
+```powershell
+npm test
+firebase emulators:exec --only auth,firestore --project demo-portfolio-cms "node cms/emulator-check.mjs"
+```
+
+The rule test uses synthetic accounts and a demo project ID. The two emulators listen on loopback only. The test uses the emulator's owner identity to provision an administrator record before checking regular client permissions.
+
+## Access and publishing
+
+- An administrator is a Firebase Auth user with a document at administrators/{uid}. Provision it through trusted tooling. Revoke access by removing that document.
+- Project document IDs are immutable slugs. Client hard deletion is denied.
+- New records start in draft. Public reads are restricted to published records. Public collection queries must filter for published status.
+- Every edit increments the revision and writes a server timestamp. Call nextRevision inside a transaction after loading the current record to identify stale edits. Archived records must return to draft before being published again.
+- The collection contains public-facing metadata. Private contact messages and account data must stay outside it.
+
+## Hosting status
+
+The admin interface, hosted Firebase connection, image repository integration, full case-study schema and publishing bridge to static routes remain pending. Confirm the intended Firebase project, administrator UID and approved GitHub image repository before hosting. The preview and production builds use the existing static content.
