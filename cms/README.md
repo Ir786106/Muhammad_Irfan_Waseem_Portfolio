@@ -43,6 +43,20 @@ Open [the local admin dashboard](http://127.0.0.1:8187/Muhammad_Irfan_Waseem_Por
 
 With the dashboard preview running and Playwright available, run `node cms/admin-browser-check.mjs` while the emulators are running.
 
+## Export published edits and build
+
+Publish an edit for an existing project slug in the dashboard, then run:
+
+```powershell
+$snapshot = Join-Path ([IO.Path]::GetTempPath()) ("portfolio-" + [guid]::NewGuid() + ".json")
+node cms/export-published.mjs --emulator --out $snapshot
+$env:PORTFOLIO_CMS_SNAPSHOT = $snapshot
+npm run build
+Remove-Item Env:PORTFOLIO_CMS_SNAPSHOT
+```
+
+The export queries only public published documents and requires a new output path. For an approved hosted Firebase project, replace `--emulator` with `--project PROJECT_ID`. The build accepts edits to title, summary, sorting and featured placement. Source evidence, repository URLs, canonical URLs, and case study content still come from Git. Create and review new routes in source before publishing their metadata. Archiving withdraws the CMS edit from a subsequent export, so a rebuild restores the committed case study metadata for that slug.
+
 ## Hosting status
 
-The dashboard is an opt-in local build. Hosted Firebase connection, image repository integration, full case-study schema and publishing bridge to static routes remain pending. Confirm the intended Firebase project, administrator UID and approved GitHub image repository before hosting. The preview and production builds use the existing static content.
+The dashboard is an opt-in local build. The snapshot path is opt-in and the default build uses the committed project data. Hosted Firebase connection, image repository integration and the full case-study schema remain pending. Confirm the intended Firebase project, administrator UID and approved GitHub image repository before hosting. The preview and production builds use the existing static content.

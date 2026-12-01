@@ -2,9 +2,14 @@ import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { home, work, study, notFound, redirect } from '../src/pages.mjs';
 import { legacy, origin } from '../src/config.mjs';
+import { applyPublishedSnapshot } from '../cms/published.mjs';
 
 const output = new URL('../dist/', import.meta.url);
-const projects = JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'));
+const baseline = JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'));
+const snapshotPath = process.env.PORTFOLIO_CMS_SNAPSHOT;
+const projects = snapshotPath
+  ? applyPublishedSnapshot(baseline, JSON.parse(await readFile(snapshotPath, 'utf8')))
+  : baseline;
 const pages = new Map([
   ['index.html', home(projects)],
   ['work/index.html', work(projects)],

@@ -197,11 +197,11 @@ function projectMedia(project, root) {
 
 function cards(projects, root, heading = 'h3') {
   return `<div class="project-list">${projects.map(project => `<article class="project-row" data-category="${escape(project.type)}">
-<header class="project-title"><span class="eyebrow">${project.number}</span><${heading}><a href="${root}work/${project.id}/">${escape(project.title)}</a></${heading}></header>
+<header class="project-title">${project.number ? `<span class="eyebrow">${escape(project.number)}</span>` : ''}<${heading}><a href="${root}work/${project.id}/">${escape(project.title)}</a></${heading}></header>
 ${projectVisual(project, root, { linked: true })}
 <div class="project-info"><p class="eyebrow">${escape(project.type)} · ${escape(project.status)}</p>
-<p class="project-description">${escape(project.description)}</p><p class="project-role">${escape(project.role)}</p>${chips(project.tags.slice(0, 3))}
-<p class="project-proof"><strong>${escape(project.proof.heading)}</strong><a href="${root}work/${project.id}/#engineering" aria-label="Engineering evidence for ${escape(project.title)}">Engineering evidence ${arrow}</a></p>
+<p class="project-description">${escape(project.description)}</p>${project.role ? `<p class="project-role">${escape(project.role)}</p>` : ''}${chips(project.tags.slice(0, 3))}
+${project.proof ? `<p class="project-proof"><strong>${escape(project.proof.heading)}</strong><a href="${root}work/${project.id}/#engineering" aria-label="Engineering evidence for ${escape(project.title)}">Engineering evidence ${arrow}</a></p>` : ''}
 <div class="project-actions"><a href="${root}work/${project.id}/">View case study ${arrow}</a><a href="${project.repo}">GitHub ${arrow}</a>${project.release ? `<a href="${project.release}">Release ${arrow}</a>` : ''}</div></div></article>`).join('')}</div>`;
 }
 
@@ -228,7 +228,7 @@ export function home(projects) {
 <div class="hero-bottom shell"><button type="button" class="intro-skip" data-skip-intro hidden>Skip intro</button><button type="button" class="intro-skip motion-button" data-pause-motion hidden aria-pressed="false">Pause motion</button><a href="#work">Continue to selected work <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="craft-chapter" id="work" aria-labelledby="work-title">
-<div class="chapter-opening ink-divider" data-chapter><img class="chapter-land" src="./assets/craft.webp" width="1536" height="512" loading="lazy" alt=""><div class="shell chapter-copy"><h2 id="work-title">Selected work.</h2><p>Four projects in mobile ordering, grain operations and team collaboration.</p><a href="./work/" class="button">Browse project archive</a></div></div>
+<div class="chapter-opening ink-divider" data-chapter><img class="chapter-land" src="./assets/craft.webp" width="1536" height="512" loading="lazy" alt=""><div class="shell chapter-copy"><h2 id="work-title">Selected work.</h2><p>Case studies in mobile ordering, grain operations and team collaboration.</p><a href="./work/" class="button">Browse project archive</a></div></div>
 <div class="shell craft-work">${cards(projects.filter(project => !project.additional),'./')}</div></section>
 <section class="section about" id="about" aria-labelledby="about-title"><div class="shell about-layout"><figure class="about-portrait"><img src="./assets/about-portrait.webp" width="640" height="800" loading="lazy" alt="${escape(owner)} seated in a dark denim jacket"></figure><div class="about-copy"><p class="eyebrow">About</p><h2 id="about-title">The person behind the code.</h2><p class="lead">${escape(bio)}</p><p>I’m interested in the decisions behind an interface, from retry-safe checkout to coordinating inventory and account updates. I’m studying backend architecture and application security alongside my project work.</p><a class="button" href="./${resume}">View résumé ${arrow}</a> <a class="button" href="#contact">Contact me <span aria-hidden="true">↓</span></a></div></div></section>
 <section class="section shell split" id="experience" aria-labelledby="experience-title">

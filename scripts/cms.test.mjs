@@ -20,3 +20,35 @@ test('CMS rejects stale edits and requires drafts for new and restored projects'
   assert.throws(() => nextRevision('food-fight', {revision: 2, status: 'archived'}, 2, published), /drafts/);
   assert.equal(nextRevision('food-fight', {revision: 2, status: 'draft'}, 2, published).revision, 3);
 });
+
+test('published snapshot overrides only approved project fields and preserves evidence and routes', async () => {
+  const { applyPublishedSnapshot } = await import('../cms/published.mjs');
+  const baseline = [
+    { id: 'food-fight', title: 'Food Fight', description: 'Baseline', proof: { heading: 'Source proof' } },
+    { id: 'eduquest', title: 'EduQuest', description: 'Baseline', additional: true }
+  ];
+  const published = { ...draft, id: 'eduquest', title: 'EduQuest updated', status: 'published', displayOrder: 0, featured: true, proof: null };
+  const apply = projects => applyPublishedSnapshot(baseline, { version: 1, projects });
+  const output = apply([published]);
+  assert.deepEqual(output.map(project => project.id), ['food-fight', 'eduquest']);
+  assert.equal(output[1].title, 'EduQuest updated');
+  assert.equal(output[1].additional, false);
+  assert.equal(Object.hasOwn(output[1], 'proof'), false);
+  assert.deepEqual(output[0].proof, baseline[0].proof);
+  assert.equal(apply([])[1].title, 'EduQuest');
+  assert.throws(() => apply([{ ...published, id: 'new-route' }]), /existing case study/);
+  assert.throws(() => apply([{ ...published, status: 'draft' }]), /unpublished/);
+  assert.throws(() => apply([published, published]), /Duplicate/);
+});
+
+test('a promoted archive case study renders without inventing engineering evidence', async () => {
+  const { applyPublishedSnapshot } = await import('../cms/published.mjs');
+  const { home } = await import('../src/pages.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const baseline = JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'));
+  const projects = applyPublishedSnapshot(baseline, { version: 1, projects: [
+    { ...draft, id: 'eduquest', title: 'EduQuest CMS title', featured: true, status: 'published' }
+  ] });
+  const markup = home(projects);
+  assert.match(markup, /class="project-row" data-category="Web app">\s*<header class="project-title"><h3><a href="\.\/work\/eduquest\/">EduQuest CMS title/);
+});
