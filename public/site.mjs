@@ -6,7 +6,7 @@ const activeTheme = () => root.dataset.theme || (preference.matches ? 'dark' : '
 function syncTheme() {
   const dark = activeTheme() === 'dark';
   theme.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#101210' : '#F2F0E9';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#171917' : '#F3EFE5';
 }
 
 theme.hidden = false;
@@ -22,11 +22,14 @@ const header = document.querySelector('.header');
 const menu = document.querySelector('[data-menu]');
 const nav = document.querySelector('#navigation');
 const narrow = matchMedia('(max-width: 820px)');
+const pageContent = document.querySelectorAll('main, footer');
 header.dataset.enhanced = '';
 menu.hidden = false;
 
 function setMenu(open, restoreFocus = false) {
   header.toggleAttribute('data-open', open);
+  root.toggleAttribute('data-menu-open', open);
+  for (const element of pageContent) element.inert = open;
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   if (restoreFocus) menu.focus();
