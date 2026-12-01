@@ -28,6 +28,17 @@ The [D.A.D. reference](https://d-a-d.gr/en/) informed the use of landscape frami
 - Microsoft Edge passed 280 route, viewport, and color-scheme combinations across 10 routes and 14 widths. The suite also exercised mobile menu, theme, archive filtering, motion pause, no-JavaScript mode and missing decorative imagery.
 - [Editable Figma foundations](https://www.figma.com/design/jI3BcmeUHRcHYwxfWeyrmZ) contain eight color variables and both visual palettes. The current Figma plan allowed a single variable mode. The moonlit palette is represented by editable swatches.
 
+## Performance sample
+
+Five local Edge lab runs per device profile used the portfolio's network and CPU throttling harness. Medians are reported here.
+
+| Profile | LCP | CLS | Approximate blocking time |
+| --- | --- | --- | --- |
+| Mobile | 2.36 s | 0.000 | 18 ms |
+| Desktop | 0.66 s | 0.001 | 0 ms |
+
+These local timings are not Lighthouse scores or field data. Each sample finished without horizontal overflow or a captured browser error.
+
 ## Open items
 
 The Firebase CMS, role-protected admin dashboard, emulator tests, and GitHub RAW image management remain outstanding. The current V5 repository has no Firebase configuration. Confirm the target project, administrator UID and approved image repository before connecting the public portfolio to hosted content. The static portfolio remains the source of project data.
