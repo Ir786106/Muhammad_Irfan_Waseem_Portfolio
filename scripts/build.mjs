@@ -15,13 +15,16 @@ const artworkPath = process.env.PORTFOLIO_GITHUB_ARTWORK;
 const { projects, images } = artworkPath
   ? await resolveProjectArtwork(content, JSON.parse(await readFile(artworkPath, 'utf8')))
   : { projects: content, images: [] };
-const pages = new Map([
+const publicPages = new Map([
   ['index.html', home(projects)],
   ['work/index.html', work(projects)],
   ...projects.map((project, index) => [
     'work/' + project.id + '/index.html',
     study(project, projects[(index + 1) % projects.length], projects[(index + projects.length - 1) % projects.length])
   ]),
+]);
+const pages = new Map([
+  ...publicPages,
   ...Object.entries(legacy).map(([from, target]) => [from + 'index.html', redirect(target, from)]),
   ['404.html', notFound()]
 ]);
@@ -38,9 +41,13 @@ for (const [name, html] of pages) {
   await mkdir(new URL('./', file), { recursive: true });
   await writeFile(file, html);
 }
-const entries = [...pages.keys()].filter(name => name.endsWith('index.html') && !name.startsWith('projects/')).map(name =>
-  '<url><loc>' + origin + name.replace(/index[.]html$/, '') + '</loc></url>');
-await writeFile(new URL('sitemap.xml', output), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries.join('') + '</urlset>\n');
+const escapeXml = url => url.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+const entries = [...publicPages.keys()].map(name =>
+  '  <url><loc>' + escapeXml(new URL(name.replace(/index[.]html$/, ''), origin).href) + '</loc></url>');
+await writeFile(new URL('sitemap.xml', output), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...entries, '</urlset>', ''
+].join('\n'), 'utf8');
 await writeFile(new URL('robots.txt', output), 'User-agent: *\nAllow: /\nSitemap: ' + origin + 'sitemap.xml\n');
 await writeFile(new URL('.nojekyll', output), '');
 console.log('Built ' + pages.size + ' pages in ' + fileURLToPath(output));

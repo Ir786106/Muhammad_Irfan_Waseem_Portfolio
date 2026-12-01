@@ -121,6 +121,7 @@ function layout({title, description, route = '', root = './', body, data, hasGal
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(pageTitle)}</title>
 <meta name="description" content="${escape(description)}">
+<meta name="author" content="${escape(owner)}">
 <meta name="theme-color" content="#F3EFE5">
 ${missing ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:type" content="website">
@@ -135,6 +136,7 @@ ${missing ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="twitter:title" content="${escape(pageTitle)}">
 <meta name="twitter:description" content="${escape(description)}">
 <meta name="twitter:image" content="${origin}assets/${escape(socialImage.file)}">
+<meta name="twitter:image:alt" content="${escape(socialImage.alt)}">
 <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
 <script>${themeInit}</script>
 <link rel="stylesheet" href="${root}styles.css">
@@ -209,7 +211,7 @@ ${project.proof ? `<p class="project-proof"><strong>${escape(project.proof.headi
 }
 
 export function home(projects) {
-  return layout({description:'Mobile and full-stack developer building Flutter apps, ERP systems and business software. Explore Muhammad Irfan Waseem’s projects.',data:{'@graph':[{'@type':'Person','@id':origin+'#person',name:owner,url:origin,jobTitle:role,sameAs:[github,linkedin]},{'@type':'WebSite',name:owner+' Portfolio',url:origin,publisher:{'@id':origin+'#person'}}]},body:`
+  return layout({description:'Mobile and full-stack developer building Flutter apps, ERP systems and business software. Explore Muhammad Irfan Waseem’s projects.',data:{'@graph':[{'@type':'ProfilePage','@id':origin+'#profile',url:origin,mainEntity:{'@id':origin+'#person'}},{'@type':'Person','@id':origin+'#person',name:owner,url:origin,jobTitle:role,sameAs:[github,linkedin]},{'@type':'WebSite',name:owner+' Portfolio',url:origin,publisher:{'@id':origin+'#person'}}]},body:`
 <section class="hero" data-scene aria-labelledby="hero-title">
 <div class="hero-world" aria-hidden="true">
   <picture class="hero-land"><source media="(max-width: 700px)" srcset="./assets/dawn-mobile.webp"><img src="./assets/dawn.webp" srcset="./assets/dawn-1280.webp 1280w, ./assets/dawn.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high"></picture>
@@ -289,19 +291,24 @@ function releaseCenter(project) {
 
 export function study(project, next, previous) {
   const root = '../../';
+  const route = 'work/' + project.id + '/';
   const title = escape(project.title);
   const previousLink = previous ? `<a class="next-project" href="../${previous.id}/"><span class="eyebrow">Previous case study</span><strong>${escape(previous.title)}</strong></a>` : '';
   return layout({
     title: project.title,
     description: project.description,
-    route: `work/${project.id}/`,
+    route,
     hasGallery: Boolean(project.media),
     socialImage: evidence[project.id] || project.cover || { file: project.id + "-editorial.webp", width: 960, height: 540, alt: project.title + " concept artwork" },
     root,
-    data: { '@type': 'SoftwareApplication', name: project.title, description: project.description, url: origin + 'work/' + project.id + '/', sameAs: [project.repo] },
+    data: { '@graph': [
+      { '@type': 'SoftwareApplication', name: project.title, description: project.description, url: origin + route, sameAs: [project.repo] },
+      { '@type': 'BreadcrumbList', itemListElement: [[owner, origin], ['Work', origin + 'work/'], [project.title, origin + route]].map(([name, item], index) =>
+        ({ '@type': 'ListItem', position: index + 1, name, item })) }
+    ] },
     body: `<article class="shell case-study editorial-study">
 <header class="case-header">
-  <a class="back-link" href="../">← All projects</a>
+  <nav aria-label="Breadcrumb"><a class="back-link" href="../">← All projects</a></nav>
   <div class="study-heading">
     <div><p class="eyebrow">${escape(project.type)}</p><h1>${title}</h1></div>
     <div><p class="lead">${escape(project.description)}</p><div class="hero-actions">

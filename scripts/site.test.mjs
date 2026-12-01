@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { base, origin, legacy } from '../src/config.mjs';
 import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -54,3 +55,54 @@ for (const [from, target] of Object.entries(legacy)) {
     assert.match(html, /http-equiv="refresh"/);
   });
 }
+
+test('Google ownership file is copied byte for byte', async () => {
+  const file = 'googleecadef12265f7cba.html';
+  const original = await readFile(new URL('../public/' + file, import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), '7af4f327a2d85d44d77234be46da9f8eb99277fc34888d56b023c8dd24caa04d');
+  assert.deepEqual(await readFile(new URL(file, dist)), original);
+});
+
+test('Search metadata, sitemap and robots describe the same public pages', async () => {
+  const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
+  assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">\n(?:  <url><loc>[^<>&]+<\/loc><\/url>\n)+<\/urlset>\n$/);
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.equal(new Set(locations).size, locations.length);
+  const robots = await readFile(new URL('robots.txt', dist), 'utf8');
+  assert.equal(robots, 'User-agent: *\nAllow: /\nSitemap: ' + origin + 'sitemap.xml\n');
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const location of locations) {
+    const url = new URL(location);
+    assert.equal(url.protocol, 'https:');
+    assert.ok(location.startsWith(origin));
+    assert.doesNotMatch(location, /localhost|127\.0\.0\.1|example\.com|\/admin\/|googleecadef|404\.html/);
+    const html = await readFile(new URL(location.slice(origin.length) + 'index.html', dist), 'utf8');
+    assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(match => match[1]), [location]);
+    assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<meta name="author" content="Muhammad Irfan Waseem">/);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(!titles.has(title) && !descriptions.has(description), location);
+    titles.add(title);
+    descriptions.add(description);
+    for (const name of ['og:image', 'twitter:image']) {
+      const asset = html.match(new RegExp('<meta (?:property|name)="' + name + '" content="([^"]+)">'))?.[1];
+      assert.ok(asset?.startsWith(origin + 'assets/'), location);
+      await access(new URL(asset.slice(origin.length), dist));
+    }
+    assert.ok(html.includes('<meta property="og:url" content="' + location + '">'));
+    const json = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+    if (location === origin) {
+      const graph = JSON.parse(json)['@graph'];
+      assert.ok(graph.some(entry => entry['@type'] === 'ProfilePage' && entry.mainEntity['@id'] === origin + '#person'));
+    } else if (location !== origin + 'work/') {
+      const graph = JSON.parse(json)['@graph'];
+      const crumbs = graph.find(entry => entry['@type'] === 'BreadcrumbList');
+      assert.deepEqual(crumbs.itemListElement.map(entry => entry.item), [origin, origin + 'work/', location]);
+      assert.ok(graph.some(entry => entry['@type'] === 'SoftwareApplication' && entry.url === location));
+      assert.match(html, /<nav aria-label="Breadcrumb">/);
+    }
+  }
+});

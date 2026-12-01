@@ -103,3 +103,7 @@ Code is distributed under the [MIT License](LICENSE). See [asset provenance](ASS
 ## Ink and paper redesign
 
 See the [design review, before/after screenshots and verification](docs/ink-review/README.md) for the proposed Japanese ink-wash direction.
+
+## Search Console
+
+See the [Google Search Console setup and technical SEO audit](docs/GOOGLE_SEARCH_CONSOLE_SETUP.md) for sitemap submission, verification, and troubleshooting.
