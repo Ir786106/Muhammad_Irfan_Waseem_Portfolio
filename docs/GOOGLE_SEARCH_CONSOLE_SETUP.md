@@ -33,3 +33,19 @@ See [Google's Sitemaps report documentation](https://support.google.com/webmaste
 ## Deployment checks
 
 Run `npm test` and inspect the generated sitemap, robots file and verification file. The Pages workflow uses Node.js 22, tests the build before uploading `dist/`, and deploys only from main. After deployment, check the direct sitemap response and parse it as XML, compare all page canonicals with the listed URLs and confirm the verification response matches the tracked file. Review Search Console separately.
+
+## Post-deployment record
+
+The [Pages run for commit 4243302](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/runs/46716260925) completed successfully. The verification requests below used the public HTTPS hostname.
+
+| Endpoint | Direct HTTP status | Observed result |
+| --- | --- | --- |
+| Portfolio sitemap, browser and Googlebot user-agent strings | 200, 200 | application/xml, identical XML bodies, nine unique URLs, no redirects |
+| Homepage, archive and all seven case studies | 200 each | text/html, unique title, one exact self-canonical and no noindex |
+| Google ownership HTML | 200 | SHA-256 matched the original source file |
+| Portfolio robots.txt | 200 | text/plain and correct sitemap reference |
+| Hostname robots.txt | 404 | No published hostname-root rules observed |
+
+`npm test` passed all 32 checks. Edge passed 280 checks across routes, widths and color schemes. The local mobile Lighthouse navigation audit reported SEO 100, accessibility 100 and best practices 100. This Lighthouse tool did not collect a performance score. A separate unthrottled local cold-load trace measured LCP at 1.375 seconds and CLS at 0.00. The trace did not measure INP and CrUX field data was unavailable. JSON-LD graph structure and page consistency were tested in the automated suite. External rich-result eligibility and actual Google indexing remain unverified.
+
+**Status:** Repository safeguards implemented and tested. Production responses verified. The authenticated Search Console report remains unavailable in this session and actual sitemap processing requires Google-side verification.
