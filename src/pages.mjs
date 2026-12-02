@@ -182,22 +182,39 @@ function releaseArtwork(root) {
   return `<figure class="project-visual project-cover official"><img src="${root}assets/${image.file}" width="${image.width}" height="${image.height}" fetchpriority="high" alt="${image.alt}"><figcaption>${image.caption}</figcaption></figure>`;
 }
 
-function projectVisual(project, root, { linked = false, priority = false } = {}) {
+function showcaseImage(image, root, { priority = false, card = false } = {}) {
+  const source = root + 'assets/';
+  const candidates = image.variants?.map(({ file, width }) => source + escape(file) + ' ' + width + 'w').join(', ');
+  const fallback = image.variants?.find(item => item.width >= 960)?.file || image.file;
+  const sizes = card ? '(max-width: 820px) 92vw, 48vw' : '(max-width: 820px) 92vw, 1200px';
+  return `<img src="${source}${escape(fallback)}"${candidates ? ` srcset="${candidates}" sizes="${sizes}"` : ''} width="${image.width}" height="${image.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${escape(card ? '' : image.alt)}">`;
+}
+
+function projectVisual(project, root, { linked = false } = {}) {
   const title = escape(project.title);
+  const artwork = project.cover || project.showcase?.[0];
   const source = root + 'assets/' + escape(project.id) + '-editorial';
-  const loading = priority ? 'fetchpriority="high"' : 'loading="lazy"';
-  const cover = project.cover
-    ? `<img src="${root}assets/${escape(project.cover.file)}" width="${project.cover.width}" height="${project.cover.height}" ${loading} alt="${escape(linked ? '' : project.cover.alt)}">`
-    : `<img src="${source}.webp" srcset="${source}-480.webp 480w, ${source}.webp 960w" sizes="${priority ? '(max-width: 600px) 92vw, 1200px' : '(max-width: 700px) 92vw, 48vw'}" width="960" height="540" ${loading} alt="">`;
-  return `<figure class="project-visual project-cover"${project.cover?.caption === 'Application screenshot' ? ' data-screenshot' : ''}>${linked ? `<a href="${root}work/${project.id}/" aria-label="Read the ${title} case study">${cover}</a>` : cover}<figcaption>${escape(project.cover?.caption ?? 'Concept artwork')} · ${title}</figcaption></figure>`;
+  const cover = artwork ? showcaseImage(artwork, root, { card: linked }) : `<img src="${source}.webp" srcset="${source}-480.webp 480w, ${source}.webp 960w" sizes="(max-width: 820px) 92vw, 48vw" width="960" height="540" loading="lazy" alt="">`;
+  return `<figure class="project-visual project-cover"${artwork ? ' data-showcase' : ''}>${linked ? `<a href="${root}work/${project.id}/" aria-label="Read the ${title} case study">${cover}</a>` : cover}<figcaption>${escape(artwork?.caption ?? 'Concept artwork')} · ${title}</figcaption></figure>`;
+}
+
+function captureDialog(id, images, root) {
+  return `<dialog class="capture-viewer" aria-labelledby="${id}"><div class="capture-controls"><strong id="${id}" data-capture-title aria-live="polite"></strong><button type="button" data-capture-close autofocus>Close</button></div><img src="${root}assets/${escape(images[0].file)}" alt="" loading="lazy" decoding="async"><div class="capture-controls"${images.length < 2 ? ' hidden' : ''}><button type="button" data-capture-step="-1">Previous</button><button type="button" data-capture-step="1">Next</button></div></dialog>`;
+}
+
+function captureFigure(image, root, primary = false) {
+  return `<figure class="${primary ? 'project-visual project-cover showcase-main' : 'evidence-art'}"><a href="${root}assets/${escape(image.file)}" aria-label="Enlarge ${escape(image.caption)}">${showcaseImage(image, root, { priority: primary })}</a><figcaption>${escape(image.caption)}</figcaption></figure>`;
 }
 
 function projectMedia(project, root) {
-  if (!project.media) return '';
-  return `<div class="project-captures" data-captures><h3>Application screenshots</h3>${project.media.map(({file, width, height, alt, caption}) => {
-    const image = root + 'assets/' + escape(file);
-    return `<figure class="evidence-art"><a href="${image}" aria-label="Open full-size screenshot of ${escape(caption.toLowerCase())}"><img src="${image}" width="${width}" height="${height}" loading="lazy" alt="${escape(alt)}"></a><figcaption>${escape(caption)}</figcaption></figure>`;
-  }).join('')}<dialog class="capture-viewer" aria-labelledby="capture-title"><div class="capture-controls"><strong id="capture-title" aria-live="polite"></strong><button type="button" data-capture-close autofocus>Close</button></div><img src="${root}assets/${escape(project.media[0].file)}" alt="" loading="lazy" decoding="async"><div class="capture-controls"><button type="button" data-capture-step="-1">Previous</button><button type="button" data-capture-step="1">Next</button></div></dialog></div>`;
+  if (!project.media?.length) return '';
+  return `<div class="project-captures" data-captures><h3>Application screenshots</h3>${project.media.map(image => captureFigure(image, root)).join('')}${captureDialog('capture-title', project.media, root)}</div>`;
+}
+
+function projectShowcase(project, root) {
+  const images = project.showcase || [];
+  if (!images.length) return evidence[project.id] ? releaseArtwork(root) : projectVisual(project, root);
+  return `<div class="project-showcase" data-captures>${captureFigure(images[0], root, true)}${images.length > 1 ? `<div class="showcase-alternates">${images.slice(1).map(image => captureFigure(image, root)).join('')}</div>` : ''}${captureDialog('showcase-title', images, root)}</div>`;
 }
 
 function cards(projects, root, heading = 'h3') {
@@ -298,8 +315,8 @@ export function study(project, next, previous) {
     title: project.title,
     description: project.description,
     route,
-    hasGallery: Boolean(project.media),
-    socialImage: evidence[project.id] || project.cover || { file: project.id + "-editorial.webp", width: 960, height: 540, alt: project.title + " concept artwork" },
+    hasGallery: Boolean(project.media?.length || project.showcase?.length),
+    socialImage: project.cover || project.showcase?.[0] || evidence[project.id] || { file: project.id + "-editorial.webp", width: 960, height: 540, alt: project.title + " concept artwork" },
     root,
     data: { '@graph': [
       { '@type': 'SoftwareApplication', name: project.title, description: project.description, url: origin + route, sameAs: [project.repo] },
@@ -316,7 +333,7 @@ export function study(project, next, previous) {
       ${project.release ? `<a class="button" href="${escape(project.release)}">Android &amp; Windows release ${arrow}</a>` : ''}
     </div></div>
   </div>
-  ${evidence[project.id] ? releaseArtwork(root) : projectVisual(project, root, { priority: true })}
+  ${projectShowcase(project, root)}
   <dl class="study-facts"><div><dt>Project status</dt><dd>${escape(project.status)}</dd></div>
   ${project.role ? `<div><dt>My role</dt><dd>${escape(project.role)}</dd></div>` : ''}
   <div><dt>Technology</dt><dd>${chips(project.tags)}</dd></div></dl>
@@ -329,7 +346,7 @@ export function study(project, next, previous) {
   <section id="engineering"><div><h2>Engineering</h2></div><div><p>${escape(project.architecture)}</p>
     ${project.dataModel ? `<h3>Data model and integrations</h3><dl class="case-evidence"><dt>Records</dt><dd>${escape(project.dataModel)}</dd><dt>Interfaces</dt><dd>${escape(project.integration)}</dd></dl><p><a href="${escape(project.technicalSource || project.source)}">Read the technical source ${arrow}</a></p>` : ''}
     ${project.proof ? `<h3>${escape(project.proof.heading)}</h3><p>${escape(project.proof.summary)}</p>${engineeringDiagram(project.proof)}<ul class="evidence-sources">${project.proof.references.map(ref => `<li><a href="${escape(ref.href)}">${escape(ref.label)} ${arrow}</a></li>`).join('')}</ul>` : ''}
-    ${project.id === 'food-fight' ? `<figure class="evidence-art"><img src="${root}assets/food-fight-architecture.png" width="1120" height="764" loading="lazy" alt="Food Fight architecture from role selection to Firebase services and order processing"><figcaption>Official architecture illustration</figcaption></figure>` : ''}
+    ${project.id === 'food-fight' ? `${project.showcase?.length ? releaseArtwork(root) : ''}<figure class="evidence-art"><img src="${root}assets/food-fight-architecture.png" width="1120" height="764" loading="lazy" alt="Food Fight architecture from role selection to Firebase services and order processing"><figcaption>Official architecture illustration</figcaption></figure>` : ''}
   </div></section>
   ${project.security || project.tradeoffs ? `<section><div><h2>Decisions and limits</h2></div><div>${project.security ? `<p>${escape(project.security)}</p>` : ''}${project.tradeoffs ? `<p>${escape(project.tradeoffs)}</p>` : ''}</div></section>` : ''}
   ${project.result || project.nextStep ? `<section><div><h2>Outcome and next step</h2></div><div><p>${escape(project.result || '')}</p><p>${escape(project.nextStep || '')}</p></div></section>` : ''}

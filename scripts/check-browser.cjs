@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const base = process.env.PORTFOLIO_URL || 'http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio/';
-const widths = [320, 360, 375, 390, 430, 480, 768, 1024, 1280, 1366, 1440, 1836, 1920, 2560];
+const widths = [320, 360, 375, 390, 414, 430, 480, 768, 1024, 1280, 1366, 1440, 1836, 1920, 2560];
 const projects = require('../src/projects.json');
 const routes = ['', 'work/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
 
@@ -54,8 +54,21 @@ async function run() {
       await page.getByRole('link', { name: 'Read the ' + project.title + ' case study' }).click();
       assert.equal(page.url(), base + 'work/' + project.id + '/');
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), project.title);
-      assert.equal(await page.locator('.case-header .project-cover img').evaluate(image => image.complete && image.naturalWidth > 0), true);
+      assert.equal(await page.locator('.case-header .project-cover img').evaluate(async image => (await image.decode(), image.naturalWidth > 0)), true);
     }
+    await page.goto(base + 'work/hire-ready/');
+    const opener = page.getByRole('link', { name: 'Enlarge Light interface concept' });
+    await opener.click();
+    const viewer = page.getByRole('dialog');
+    await viewer.getByText(/Light interface concept/).waitFor();
+    assert.ok(await page.locator('html').evaluate(root => root.classList.contains('capture-open')));
+    await page.keyboard.press('ArrowRight');
+    await viewer.getByText(/Dark interface concept/).waitFor();
+    await viewer.locator('img').evaluate(image => image.decode());
+    await page.keyboard.press('Escape');
+    await viewer.waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Enlarge Light interface concept');
+    assert.equal(await page.locator('html').evaluate(root => root.classList.contains('capture-open')), false);
     await page.goto(base);
     const menu = page.getByRole('button', { name: 'Open navigation' });
     await menu.click();

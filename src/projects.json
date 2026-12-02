@@ -105,7 +105,30 @@
           "href": "https://github.com/Ir786106/food-fight-app/blob/806898ba69b11ef68882ba6854d30842d91d2b9e/docs/TESTING.md"
         }
       ]
-    }
+    },
+    "showcase": [
+      {
+        "file": "food-fight-showcase.webp",
+        "width": 2048,
+        "height": 1536,
+        "caption": "Mobile ordering concept",
+        "alt": "Food Fight concept showing storefront, product customization and checkout on three phones.",
+        "variants": [
+          {
+            "file": "food-fight-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "food-fight-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "food-fight-showcase.webp",
+            "width": 2048
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "millx-erp",
@@ -175,7 +198,30 @@
           "href": "https://github.com/Ir786106/itthad_food_industries/blob/1e34c0a0ede9cfb76d7c34ae6bb8609f5cf0a12e/lib/services/processing_service.dart"
         }
       ]
-    }
+    },
+    "showcase": [
+      {
+        "file": "millx-erp-showcase.webp",
+        "width": 2048,
+        "height": 1280,
+        "caption": "Rice mill ERP concept",
+        "alt": "MillX ERP concept showing desktop administration and customer and supplier mobile portals.",
+        "variants": [
+          {
+            "file": "millx-erp-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "millx-erp-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "millx-erp-showcase.webp",
+            "width": 2048
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "mandi-pro-erp",
@@ -245,7 +291,30 @@
           "href": "https://github.com/Ir786106/mandi-pro-erp/blob/aa6d9c20c679eeb2bc0220ec7f2f6705102646bb/lib/controllers/sale_controller.dart"
         }
       ]
-    }
+    },
+    "showcase": [
+      {
+        "file": "mandi-pro-erp-showcase.webp",
+        "width": 1672,
+        "height": 941,
+        "caption": "Grain management concept",
+        "alt": "Mandi Pro ERP concept showing a desktop dashboard and mobile stock and sales workflows.",
+        "variants": [
+          {
+            "file": "mandi-pro-erp-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "mandi-pro-erp-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "mandi-pro-erp-showcase.webp",
+            "width": 1672
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "teamsync",
@@ -315,7 +384,30 @@
           "href": "https://github.com/Ir786106/teamsync-saas/blob/324e7fab904f2b136bac31800c9c6337f13e00fe/backend/src/models/task.model.ts"
         }
       ]
-    }
+    },
+    "showcase": [
+      {
+        "file": "teamsync-showcase.webp",
+        "width": 2048,
+        "height": 1280,
+        "caption": "Workspace concept",
+        "alt": "TeamSync concept showing desktop workspace analytics and a mobile task board.",
+        "variants": [
+          {
+            "file": "teamsync-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "teamsync-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "teamsync-showcase.webp",
+            "width": 2048
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "saqib-shop",
@@ -338,7 +430,30 @@
       "Generate invoices and financial reports."
     ],
     "architecture": "Flutter and GetX organize the app. Firebase Authentication and Cloud Firestore handle accounts and synchronized records, with PDF and printing packages for documents.",
-    "verification": "The public README describes the modules and stack. Store rollout and commercial outcomes have not been verified."
+    "verification": "The public README describes the modules and stack. Store rollout and commercial outcomes have not been verified.",
+    "showcase": [
+      {
+        "file": "saqib-shop-showcase.webp",
+        "width": 2048,
+        "height": 1280,
+        "caption": "Retail management concept",
+        "alt": "Saqib Shop concept showing a business dashboard and mobile sales entry.",
+        "variants": [
+          {
+            "file": "saqib-shop-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "saqib-shop-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "saqib-shop-showcase.webp",
+            "width": 2048
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "eduquest",
@@ -353,25 +468,29 @@
       "CSS"
     ],
     "additional": true,
-    "media": [{
-      "file": "eduquest-home.webp",
-      "width": 1280,
-      "height": 800,
-      "alt": "EduQuest guest home screen with subject and game mode summaries",
-      "caption": "Guest entry"
-    }, {
-      "file": "eduquest-subjects.webp",
-      "width": 1280,
-      "height": 800,
-      "alt": "Subject choices in EduQuest",
-      "caption": "Subject selection"
-    }, {
-      "file": "eduquest-modes.webp",
-      "width": 1280,
-      "height": 800,
-      "alt": "Quiz mode choices in EduQuest",
-      "caption": "Quiz mode selection"
-    }],
+    "media": [
+      {
+        "file": "eduquest-home.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "EduQuest guest home screen with subject and game mode summaries",
+        "caption": "Guest entry"
+      },
+      {
+        "file": "eduquest-subjects.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "Subject choices in EduQuest",
+        "caption": "Subject selection"
+      },
+      {
+        "file": "eduquest-modes.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "Quiz mode choices in EduQuest",
+        "caption": "Quiz mode selection"
+      }
+    ],
     "problem": "Learners need a simple way to choose a subject and practice under time limits.",
     "users": "Students practicing quiz questions through a browser.",
     "flow": [
@@ -380,7 +499,30 @@
       "Practice questions in a timed quiz."
     ],
     "architecture": "The browser demo uses HTML, CSS and JavaScript. The captured guest homepage shows the entry point and available modes.",
-    "verification": "Application captures document guest entry, subject selection and quiz mode selection. Learning outcomes have not been measured."
+    "verification": "Application captures document guest entry, subject selection and quiz mode selection. Learning outcomes have not been measured.",
+    "showcase": [
+      {
+        "file": "eduquest-showcase.webp",
+        "width": 2048,
+        "height": 1280,
+        "caption": "Learning platform concept",
+        "alt": "EduQuest concept showing a desktop subject dashboard and mobile quiz and progress views.",
+        "variants": [
+          {
+            "file": "eduquest-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "eduquest-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "eduquest-showcase.webp",
+            "width": 2048
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hire-ready",
@@ -401,6 +543,50 @@
       "Practice with AI-assisted questions."
     ],
     "architecture": "The README describes a Next.js frontend and an Express TypeScript API in a pnpm monorepo. The first phase lists Gemini-assisted quiz and aptitude stages.",
-    "verification": "Public documentation separates the first phase from planned coding, video, and HR stages. No production deployment is claimed."
+    "verification": "Public documentation separates the first phase from planned coding, video, and HR stages. No production deployment is claimed.",
+    "showcase": [
+      {
+        "file": "ai-interview-pro-showcase-light.webp",
+        "width": 1448,
+        "height": 1086,
+        "caption": "Light interface concept",
+        "alt": "AI Interview Pro light concept showing an interview preparation dashboard and proposed mobile practice results.",
+        "variants": [
+          {
+            "file": "ai-interview-pro-showcase-light-480.webp",
+            "width": 480
+          },
+          {
+            "file": "ai-interview-pro-showcase-light-960.webp",
+            "width": 960
+          },
+          {
+            "file": "ai-interview-pro-showcase-light.webp",
+            "width": 1448
+          }
+        ]
+      },
+      {
+        "file": "ai-interview-pro-showcase-dark.webp",
+        "width": 1448,
+        "height": 1086,
+        "caption": "Dark interface concept",
+        "alt": "AI Interview Pro dark concept showing interview analytics and a proposed mobile interview assistant.",
+        "variants": [
+          {
+            "file": "ai-interview-pro-showcase-dark-480.webp",
+            "width": 480
+          },
+          {
+            "file": "ai-interview-pro-showcase-dark-960.webp",
+            "width": 960
+          },
+          {
+            "file": "ai-interview-pro-showcase-dark.webp",
+            "width": 1448
+          }
+        ]
+      }
+    ]
   }
 ]

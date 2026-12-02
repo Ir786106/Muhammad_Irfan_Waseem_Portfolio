@@ -106,3 +106,21 @@ test('Search metadata, sitemap and robots describe the same public pages', async
     }
   }
 });
+
+test('every project uses supplied responsive concept art and keeps the full-size link', async () => {
+  for (const project of projects) {
+    assert.ok(project.showcase?.length, project.id);
+    const html = await readFile(new URL('work/' + project.id + '/index.html', dist), 'utf8');
+    for (const image of project.showcase) {
+      assert.match(image.caption, /concept/i);
+      assert.ok(image.alt);
+      assert.ok(html.includes('href="../../assets/' + image.file + '"'));
+      for (const variant of image.variants) {
+        const bytes = await readFile(new URL('assets/' + variant.file, dist));
+        assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+        assert.ok(bytes.length < 200 * 1024);
+        assert.ok(html.includes(variant.file + ' ' + variant.width + 'w'));
+      }
+    }
+  }
+});

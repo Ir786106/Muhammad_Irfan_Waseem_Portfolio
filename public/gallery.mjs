@@ -3,10 +3,11 @@ for (const gallery of document.querySelectorAll('[data-captures]')) {
   if (!dialog?.showModal) continue;
   const links = [...gallery.querySelectorAll('figure a')];
   const image = dialog.querySelector('img');
-  const title = dialog.querySelector('#capture-title');
+  const title = dialog.querySelector('[data-capture-title]');
   let current = 0;
   let opener;
   let touchStart;
+  let opened = false;
 
   function show(index) {
     current = (index + links.length) % links.length;
@@ -22,6 +23,8 @@ for (const gallery of document.querySelectorAll('[data-captures]')) {
     opener = link;
     show(index);
     dialog.showModal();
+    opened = true;
+    document.documentElement.classList.add('capture-open');
   }));
 
   dialog.querySelector('[data-capture-close]').addEventListener('click', () => dialog.close());
@@ -29,12 +32,14 @@ for (const gallery of document.querySelectorAll('[data-captures]')) {
     button.addEventListener('click', () => show(current + Number(button.dataset.captureStep)));
   });
   dialog.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (links.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     show(current + (event.key === 'ArrowLeft' ? -1 : 1));
   });
   dialog.addEventListener('close', () => {
     touchStart = undefined;
+    if (opened) document.documentElement.classList.remove('capture-open');
+    opened = false;
     opener?.focus();
   });
   image.addEventListener('touchstart', event => {
