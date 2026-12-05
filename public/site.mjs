@@ -62,17 +62,29 @@ if (filters) {
   filters.hidden = false;
   const buttons = [...filters.querySelectorAll('button')];
   const cards = [...document.querySelectorAll('[data-category]')];
-  filters.addEventListener('click', event => {
-    const button = event.target.closest('[data-filter]');
-    if (!button) return;
-    const category = button.dataset.filter;
-    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-    for (const card of cards) card.hidden = category !== 'All' && card.dataset.category !== category;
+  const search = document.querySelector('[data-project-search]');
+  const input = search.querySelector('input');
+  const entries = cards.map(card => [card, card.textContent.toLowerCase().replace(/\s+/g, ' ')]);
+  let category = 'All';
+  search.hidden = false;
+  function update() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    for (const [card, text] of entries) {
+      card.hidden = (category !== 'All' && card.dataset.category !== category) || !terms.every(term => text.includes(term));
+    }
     const count = cards.filter(card => !card.hidden).length;
     document.querySelector('[data-empty-projects]').hidden = count > 0;
     const archiveHeading = document.querySelector('.archive-heading');
-    if (archiveHeading) archiveHeading.hidden = !document.querySelector('.archive-list [data-category]:not([hidden])');
+    archiveHeading.hidden = !document.querySelector('.archive-list [data-category]:not([hidden])');
     document.querySelector('[data-results]').textContent = count + (count === 1 ? ' project shown.' : ' projects shown.');
+  }
+  input.addEventListener('input', update);
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    category = button.dataset.filter;
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    update();
   });
 }
 

@@ -23,7 +23,7 @@ Each case study explains the problem, core workflow, engineering decisions and v
 | [Saqib Shop](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/saqib-shop/) | Working source repository | Flutter retail point of sale, ledgers, and PDF records |
 | [EduQuest](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/eduquest/) | Browser demo | Guest quiz workflow and an accessible application screenshot gallery |
 | [HireReady PK](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hire-ready/) | In development | AI-assisted interview and aptitude practice in its first phase |
-| [Hotel Management System](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hotel-management-system/) | Windows beta | Java Swing front desk with reservations, guest stays and MySQL folios |
+| [Hotel Management System](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hotel-management-system/) | Public Java beta (JAR) | Java Swing front desk with reservations, guest stays and MySQL folios |
 
 ## Portfolio previews
 
