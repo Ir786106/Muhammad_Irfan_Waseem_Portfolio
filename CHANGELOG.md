@@ -1,5 +1,10 @@
 # Changelog
 
+## v5.1.1
+
+- Use the supplied Hotel Management System illustration on the project card and case study.
+- Keep the original application captures in the screenshot gallery.
+
 ## v5.1.0
 
 - Add project archive search, clearer case-study navigation, and visual accents.
