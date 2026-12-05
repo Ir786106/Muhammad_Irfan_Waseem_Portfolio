@@ -112,7 +112,7 @@ test('every project uses responsive showcase images and keeps the full-size link
     assert.ok(project.showcase?.length, project.id);
     const html = await readFile(new URL('work/' + project.id + '/index.html', dist), 'utf8');
     for (const image of project.showcase) {
-      assert.match(image.caption, /concept|application screenshot/i);
+      assert.match(image.caption, /concept|application screenshot|interface illustration/i);
       assert.ok(image.alt);
       assert.ok(html.includes('href="../../assets/' + image.file + '"'));
       for (const variant of image.variants) {

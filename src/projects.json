@@ -446,6 +446,29 @@
     "source": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/docs/engineering/RELEASE_STATUS.md",
     "showcase": [
       {
+        "file": "hotel-management-illustration-1920.webp",
+        "width": 1920,
+        "height": 1080,
+        "caption": "Interface illustration · Based on repository captures",
+        "alt": "Hotel Management System presentation showing the desktop front desk, rooms, guest operations and folios.",
+        "variants": [
+          {
+            "file": "hotel-management-illustration-480.webp",
+            "width": 480
+          },
+          {
+            "file": "hotel-management-illustration-960.webp",
+            "width": 960
+          },
+          {
+            "file": "hotel-management-illustration-1920.webp",
+            "width": 1920
+          }
+        ]
+      }
+    ],
+    "media": [
+      {
         "file": "hotel-management-showcase.webp",
         "width": 1100,
         "height": 700,
@@ -465,9 +488,7 @@
             "width": 1100
           }
         ]
-      }
-    ],
-    "media": [
+      },
       {
         "file": "hotel-management-reservations.webp",
         "width": 980,
