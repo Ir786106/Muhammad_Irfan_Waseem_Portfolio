@@ -1,13 +1,16 @@
 name: Interactive portfolio
 on:
   push:
-    tags: ['v5.0.0']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
     branches: [main]
     paths:
       - '.github/workflows/portfolio-pages.yml'
       - 'src/**'
       - 'public/**'
-      - 'scripts/build.mjs'
+      - 'scripts/**'
+      - 'cms/**'
+      - 'package.json'
+      - 'Dockerfile'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -48,7 +51,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   publish:
-    if: github.ref == 'refs/tags/v5.0.0'
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -61,18 +64,19 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: ./scripts/package.ps1
+      - run: ./scripts/package.ps1 -Version $env:GITHUB_REF_NAME
         shell: pwsh
       - name: Publish versioned archives
         run: |
-          if gh release view v5.0.0 >/dev/null 2>&1; then
-            gh release upload v5.0.0 release/*.zip release/SHA256SUMS.txt
+          files=("release/portfolio-$GITHUB_REF_NAME-website.zip" "release/portfolio-$GITHUB_REF_NAME-source.zip" release/SHA256SUMS.txt)
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release already exists. Published assets are preserved."
           else
-            gh release create v5.0.0 release/*.zip release/SHA256SUMS.txt --verify-tag --title "Portfolio v5.0.0" --notes "Cinematic static portfolio with seven engineering case studies. Includes source, the built website, and SHA-256 checksums."
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" --verify-tag --title "Portfolio $GITHUB_REF_NAME" --generate-notes
           fi
 
   container:
-    if: github.ref == 'refs/tags/v5.0.0' || github.ref == 'refs/heads/main'
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -86,12 +90,20 @@ jobs:
       - run: npm run build
       - name: Build and smoke-test the self-hosting image
         run: |
-          docker build --tag "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0" .
-          docker run -d --name portfolio -p 127.0.0.1:8180:80 "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0"
+          version="$(node -p "require('./package.json').version")"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag and package version differ" >&2
+            exit 1
+          fi
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$version"
+          printf 'PORTFOLIO_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
+          docker build --build-arg "PORTFOLIO_VERSION=$version" --tag "$image" .
+          docker run -d --name portfolio -p 127.0.0.1:8180:80 "$image"
           curl --retry 8 --retry-all-errors --retry-delay 1 --max-time 5 --fail --silent --show-error --output /dev/null http://127.0.0.1:8180/Muhammad_Irfan_Waseem_Portfolio/work/food-fight/
       - name: Publish to GitHub Packages
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GHCR_TOKEN: ${{ github.token }}
         run: |
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push "ghcr.io/${GITHUB_REPOSITORY,,}:5.0.0"
+          docker push "$PORTFOLIO_IMAGE"

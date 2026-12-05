@@ -78,6 +78,12 @@ async function run() {
     await page.locator('[data-theme-toggle]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     await page.goto(base + 'work/');
+    const search = page.getByRole('searchbox', { name: 'Search projects' });
+    await search.fill('hotel swing');
+    assert.equal(await page.locator('[data-category]:visible').count(), 1);
+    await page.getByRole('button', { name: 'Mobile app', exact: true }).click();
+    assert.ok(await page.getByText('No projects match your search.').isVisible());
+    await search.clear();
     await page.locator('[data-filter]').nth(1).click();
     assert.equal(await page.locator('[data-category]:visible').count(), 1);
     await page.locator('[data-filter]').first().click();

@@ -375,3 +375,15 @@ html.capture-open { overflow:hidden; }
 @media (min-width:601px) {
   .project-cover[data-showcase] img { aspect-ratio:16 / 10; }
 }
+
+.archive-search { display:grid; gap:.35rem; max-width:27rem; margin-block:1.25rem; font-weight:650; }
+.archive-search[hidden] { display:none; }
+.archive-search input { width:100%; min-height:44px; box-sizing:border-box; padding:.6rem .8rem; border:1px solid var(--field); border-radius:var(--quiet-radius); background:var(--panel); color:var(--ink); font:inherit; }
+
+[data-tone="ember"] { --project-rule:#b96a3b; }
+[data-tone="moss"] { --project-rule:#658563; }
+[data-tone="sand"] { --project-rule:#a28358; }
+[data-tone="slate"] { --project-rule:#708bb3; }
+[data-tone="navy"] { --project-rule:#5679a5; }
+.project-row[data-tone] .project-title,
+.editorial-study[data-tone] .study-heading { border-inline-start:3px solid var(--project-rule); padding-inline-start:clamp(.75rem,2vw,1.25rem); }

@@ -6,7 +6,7 @@ I build Flutter applications and full-stack systems for food delivery, inventory
 
 **[Live portfolio](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)** · **[Project case studies](#project-case-studies)** · **[Résumé](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/assets/resume.pdf)** · **[Local development](#local-development)**
 
-[![Build and deploy](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml) · [Release v5.0.0](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.0.0) · [MIT License](LICENSE)
+[![Build and deploy](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml) · [Release v5.1.0](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.1.0) · [MIT License](LICENSE)
 
 [![Desktop preview of The Art of Engineering portfolio](docs/readme/desktop.webp)](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)
 
@@ -23,7 +23,7 @@ Each case study explains the problem, core workflow, engineering decisions and v
 | [Saqib Shop](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/saqib-shop/) | Working source repository | Flutter retail point of sale, ledgers, and PDF records |
 | [EduQuest](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/eduquest/) | Browser demo | Guest quiz workflow and an accessible application screenshot gallery |
 | [HireReady PK](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hire-ready/) | In development | AI-assisted interview and aptitude practice in its first phase |
-| [Hotel Management System](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hotel-management-system/) | Windows beta | Java Swing front desk with reservations, guest stays and MySQL folios |
+| [Hotel Management System](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hotel-management-system/) | Public Java beta (JAR) | Java Swing front desk with reservations, guest stays and MySQL folios |
 
 ## Portfolio previews
 
@@ -90,8 +90,8 @@ Open the [local portfolio](http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio
 
 GitHub Actions builds and checks the static site before deploying from `main` to the repository subpath on Pages. See the [Actions history](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions) and [deployments](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/deployments).
 
-- [v5.0.0 release](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.0.0) includes the [website ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.0.0/portfolio-v5.0.0-website.zip), [source ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.0.0/portfolio-v5.0.0-source.zip), and [SHA‑256 checksums](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.0.0/SHA256SUMS.txt).
-- [GitHub Packages](https://github.com/users/Ir786106/packages?repo_name=Muhammad_Irfan_Waseem_Portfolio) hosts the self-hosting image at `ghcr.io/ir786106/muhammad_irfan_waseem_portfolio:5.0.0`. Registry access depends on package permissions.
+- [v5.1.0 release](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.1.0) includes the [website ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.1.0/portfolio-v5.1.0-website.zip), [source ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.1.0/portfolio-v5.1.0-source.zip), and [SHA‑256 checksums](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.1.0/SHA256SUMS.txt).
+- [GitHub Packages](https://github.com/users/Ir786106/packages?repo_name=Muhammad_Irfan_Waseem_Portfolio) hosts the self-hosting image at `ghcr.io/ir786106/muhammad_irfan_waseem_portfolio:5.1.0`. Registry access depends on package permissions.
 
 ## Author and license
 

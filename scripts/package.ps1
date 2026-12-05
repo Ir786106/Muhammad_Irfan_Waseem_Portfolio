@@ -1,5 +1,10 @@
+param([ValidatePattern('^v[0-9]+\.[0-9]+\.[0-9]+$')][string]$Version)
+
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
+$manifestVersion = 'v' + (Get-Content -Raw (Join-Path $root 'package.json') | ConvertFrom-Json).version
+if ($Version -and $Version -cne $manifestVersion) { throw 'Release tag and package version differ.' }
+$Version = $manifestVersion
 $dist = Join-Path $root 'dist'
 if (-not (Test-Path -LiteralPath (Join-Path $dist 'index.html'))) {
     throw 'Run npm test before packaging.'
@@ -20,14 +25,14 @@ function Write-ReleaseZip($path, $base, $files) {
     }
 }
 
-$source = foreach ($directory in @('.github', 'src', 'public', 'scripts', 'cms')) {
+$source = foreach ($directory in @('.github', 'src', 'public', 'scripts', 'cms', 'docs')) {
     Get-ChildItem -LiteralPath (Join-Path $root $directory) -File -Recurse -Force
 }
-$source += foreach ($file in @('.gitignore', 'package.json', 'firebase.json', 'Dockerfile', '.dockerignore', 'README.md', 'CHANGELOG.md', 'DEPLOYMENT_GUIDE.md', 'LICENSE', 'ASSET_PROVENANCE.md', 'docs/PORTFOLIO_LATEST_AUDIT.md')) {
+$source += foreach ($file in @('.gitignore', 'package.json', 'firebase.json', 'Dockerfile', '.dockerignore', 'README.md', 'CHANGELOG.md', 'DEPLOYMENT_GUIDE.md', 'LICENSE', 'ASSET_PROVENANCE.md')) {
     Get-Item -LiteralPath (Join-Path $root $file) -Force
 }
-$sitePath = Join-Path $output 'portfolio-v5.0.0-website.zip'
-$sourcePath = Join-Path $output 'portfolio-v5.0.0-source.zip'
+$sitePath = Join-Path $output "portfolio-$Version-website.zip"
+$sourcePath = Join-Path $output "portfolio-$Version-source.zip"
 foreach ($path in @($sitePath, $sourcePath)) {
     if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
 }

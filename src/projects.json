@@ -413,34 +413,36 @@
     "id": "hotel-management-system",
     "title": "Hotel Management System",
     "type": "Desktop application",
-    "status": "Windows beta · v0.1.2-beta.1",
+    "status": "Public Java beta · v0.1.2-beta.1",
     "description": "Java desktop front desk for single-property reservations, room assignments, guest stays and folios.",
     "repo": "https://github.com/Ir786106/Hotel-Management-System",
     "release": "https://github.com/Ir786106/Hotel-Management-System/releases/tag/v0.1.2-beta.1",
-    "releaseLabel": "Windows beta release",
+    "releaseLabel": "Java beta release (JAR)",
     "tags": [
       "Java 21",
       "Swing",
-      "MySQL",
+      "FlatLaf",
+      "MySQL 8.4",
       "JDBC",
       "Maven"
     ],
     "problem": "Front desk staff need a consistent view of room availability, guest stays and recorded settlements when working across reservations, arrivals and departures.",
     "users": "Reception staff and administrators at a single hotel property.",
     "flow": [
-      "Find an available room and create a dated booking.",
-      "Check in the guest or register a walk-in.",
-      "Record deposits and externally received payments against the folio.",
-      "Close the stay and issue an invoice at checkout."
+      "Search room availability and create a dated reservation or register a walk-in.",
+      "Confirm availability at check-in, open a stay and capture the nightly rate in its folio.",
+      "Record deposits and externally received payments; reconcile the outstanding balance.",
+      "Validate settlement, issue the invoice and close the stay in one transaction.",
+      "Mark the room dirty and record cleaning before its next assignment."
     ],
     "features": [
       "Reservations, walk-ins, room transfers and housekeeping status.",
       "Reception and administrator workflows with scoped operations.",
       "Folio reconciliation and administrator-recorded refunds."
     ],
-    "architecture": "Java Swing with FlatLaf provides the desktop interface. Operational classes apply role checks and use JDBC transactions with MySQL for reservations, stays and folios.",
-    "tradeoffs": "Room allocation is rechecked at commit time. The folio captures the nightly rate at arrival so later changes to room rates do not alter the recorded stay.",
-    "verification": "The linked beta and screenshots are for development and synthetic evaluation. The repository documents smoke tests and disposable MySQL fixtures. Live hotel deployment is on hold.",
+    "architecture": "Java 21 Swing and FlatLaf provide the Windows desktop workspace. Operational classes enforce role checks, coordinate reservations, stays and folios, and use JDBC transactions against MySQL 8.4. SQL migrations define account, reservation, folio and identity records; redesigned data operations use Swing workers.",
+    "tradeoffs": "Room availability is checked again at commit time. Folios retain the nightly rate captured at arrival. The desktop records externally received payments and refunds rather than processing payments through a gateway. Historical stays without folios require reconciliation.",
+    "verification": "The project documents offline smoke tests and synthetic MySQL fixtures covering reservation conflicts, room transfers, rollback, settlement, refunds and restore. These are repository-reported results, not a claim of live hotel use or measured business impact.",
     "source": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/docs/engineering/RELEASE_STATUS.md",
     "showcase": [
       {
@@ -510,39 +512,63 @@
       }
     ],
     "number": "05",
-    "dataModel": "Dated reservations and stays are linked to rooms. Folios retain the nightly rate captured at arrival and record external payments and refunds.",
+    "dataModel": "Rooms link to dated reservations and stays; guest profiles link to stays. Stay folios preserve arrival-time rates and track receipts, refunds, invoices and itemized invoice nights.",
     "integration": "The Swing front desk uses JDBC transactions to commit operational changes to MySQL.",
     "technicalSource": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/README.md#architecture",
     "proof": {
-      "heading": "Room availability is rechecked when an assignment is committed",
-      "summary": "The application checks allocation again at booking or arrival, because a room shown as available can be assigned by another operator before the first operator saves.",
-      "diagramTitle": "Room assignment and guest folio",
+      "heading": "Room assignment and checkout are protected by transactional checks",
+      "summary": "Booking and arrival recheck allocation at commit time. Checkout issues the invoice, closes the stay and releases the room in one transaction, preserving a consistent operational record.",
+      "diagramTitle": "Room allocation and stay settlement",
       "layers": [
         [
           "Swing front desk",
-          "Reception selects a room and dates."
+          "Reception selects dates, room and guest; records receipts."
         ],
         [
-          "Stay operations",
-          "The service checks role and room availability before saving."
+          "Stay and folio operations",
+          "Validate role, availability and settlement before committing."
         ],
         [
           "MySQL via JDBC",
-          "The application commits the room assignment and tracks the stay and folio."
+          "Persist assignment, folio and invoice within transactional boundaries."
         ]
       ],
-      "verification": "The repository documents smoke tests and disposable MySQL integration fixtures. The Windows beta is for development and synthetic evaluation.",
+      "verification": "Repository-reported hosted beta checks and synthetic fixtures exercise reservation conflicts, transfers, rollback, settlement, refunds and restore. Production deployment remains on hold.",
       "references": [
         {
-          "label": "Hotel system architecture",
+          "label": "Architecture and workflow",
           "href": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/README.md#architecture"
         },
         {
-          "label": "Beta release status",
+          "label": "Release status and verification",
           "href": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/docs/engineering/RELEASE_STATUS.md"
+        },
+        {
+          "label": "QA and traceability",
+          "href": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/docs/engineering/QA_AND_TRACEABILITY.md"
+        },
+        {
+          "label": "Folio and guest data rules",
+          "href": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/docs/engineering/FOLIOS_AND_GUESTS.md"
         }
       ]
-    }
+    },
+    "tone": "navy",
+    "roles": [
+      [
+        "Reception",
+        "Create and manage reservations, handle walk-ins and room transfers, and record guest settlements."
+      ],
+      [
+        "Administrator",
+        "Maintain room and staff records and record external refunds against available folio credit."
+      ]
+    ],
+    "releaseSource": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/README.md#features-and-roles",
+    "nextStep": "Complete live-data reconciliation, a recovery drill, end-to-end operator and accessibility testing, installer signing and redistribution review, and an authoritative server-side access boundary.",
+    "role": "Developed the desktop front-desk application, reservation and stay workflows, JDBC-backed persistence, folio operations and release documentation.",
+    "security": "The repository documents salted PBKDF2-HMAC-SHA256 staff password verification and a dedicated MySQL runtime account. Reusable JDBC credentials in the desktop mean a server-side authorization boundary is still needed before production multi-workstation rollout.",
+    "result": "Public prerelease v0.1.2-beta.1 publishes a thin Java JAR, POM and checksums. The repository reports successful hosted Windows packaging verification, disposable MySQL integration and secret scanning. Local Windows EXE, MSI and portable packages were generated but public installer distribution remains pending; live deployment is on hold."
   },
   {
     "id": "saqib-shop",
