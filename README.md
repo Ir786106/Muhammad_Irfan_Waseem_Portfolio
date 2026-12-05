@@ -2,7 +2,7 @@
 
 **Mobile & Full-Stack Developer**
 
-I build Flutter applications and full-stack systems for food delivery, inventory management, and team collaboration. **The Art of Engineering** documents seven projects, from published software to academic work and prototypes.
+I build Flutter applications and full-stack systems for food delivery, inventory management, and team collaboration. **The Art of Engineering** documents eight projects, from published software to academic work and prototypes.
 
 **[Live portfolio](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)** · **[Project case studies](#project-case-studies)** · **[Résumé](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/assets/resume.pdf)** · **[Local development](#local-development)**
 
@@ -23,6 +23,7 @@ Each case study explains the problem, core workflow, engineering decisions and v
 | [Saqib Shop](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/saqib-shop/) | Working source repository | Flutter retail point of sale, ledgers, and PDF records |
 | [EduQuest](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/eduquest/) | Browser demo | Guest quiz workflow and an accessible application screenshot gallery |
 | [HireReady PK](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hire-ready/) | In development | AI-assisted interview and aptitude practice in its first phase |
+| [Hotel Management System](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/work/hotel-management-system/) | Windows beta | Java Swing front desk with reservations, guest stays and MySQL folios |
 
 ## Portfolio previews
 

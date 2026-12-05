@@ -330,7 +330,7 @@ export function study(project, next, previous) {
     <div><p class="eyebrow">${escape(project.type)}</p><h1>${title}</h1></div>
     <div><p class="lead">${escape(project.description)}</p><div class="hero-actions">
       <a class="button primary" href="${escape(project.repo)}">Source repository ${arrow}</a>
-      ${project.release ? `<a class="button" href="${escape(project.release)}">Android &amp; Windows release ${arrow}</a>` : ''}
+      ${project.release ? `<a class="button" href="${escape(project.release)}">${escape(project.releaseLabel || 'Android & Windows release')} ${arrow}</a>` : ''}
     </div></div>
   </div>
   ${projectShowcase(project, root)}

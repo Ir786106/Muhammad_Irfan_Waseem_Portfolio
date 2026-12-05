@@ -588,5 +588,107 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hotel-management-system",
+    "title": "Hotel Management System",
+    "type": "Desktop application",
+    "status": "Windows beta · v0.1.2-beta.1",
+    "additional": true,
+    "description": "Java desktop front desk for single-property reservations, room assignments, guest stays and folios.",
+    "repo": "https://github.com/Ir786106/Hotel-Management-System",
+    "release": "https://github.com/Ir786106/Hotel-Management-System/releases/tag/v0.1.2-beta.1",
+    "releaseLabel": "Windows beta release",
+    "tags": [
+      "Java 21",
+      "Swing",
+      "MySQL",
+      "JDBC",
+      "Maven"
+    ],
+    "problem": "Front desk staff need a consistent view of room availability, guest stays and recorded settlements when working across reservations, arrivals and departures.",
+    "users": "Reception staff and administrators at a single hotel property.",
+    "flow": [
+      "Find an available room and create a dated booking.",
+      "Check in the guest or register a walk-in.",
+      "Record deposits and externally received payments against the folio.",
+      "Close the stay and issue an invoice at checkout."
+    ],
+    "features": [
+      "Reservations, walk-ins, room transfers and housekeeping status.",
+      "Reception and administrator workflows with scoped operations.",
+      "Folio reconciliation and administrator-recorded refunds."
+    ],
+    "architecture": "Java Swing with FlatLaf provides the desktop interface. Operational classes apply role checks and use JDBC transactions with MySQL for reservations, stays and folios.",
+    "tradeoffs": "Room allocation is rechecked at commit time. The folio captures the nightly rate at arrival so later changes to room rates do not alter the recorded stay.",
+    "verification": "The linked beta and screenshots are for development and synthetic evaluation. The repository documents smoke tests and disposable MySQL fixtures. Live hotel deployment is on hold.",
+    "source": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/docs/engineering/RELEASE_STATUS.md",
+    "showcase": [
+      {
+        "file": "hotel-management-showcase.webp",
+        "width": 1100,
+        "height": 700,
+        "caption": "Application screenshot · Front desk",
+        "alt": "Hotel Management System Swing front desk dashboard in a synthetic offline fixture.",
+        "variants": [
+          {
+            "file": "hotel-management-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "hotel-management-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "hotel-management-showcase.webp",
+            "width": 1100
+          }
+        ]
+      }
+    ],
+    "media": [
+      {
+        "file": "hotel-management-reservations.webp",
+        "width": 980,
+        "height": 560,
+        "caption": "Reservations · Offline fixture",
+        "alt": "Reservation window with search, status and date filters.",
+        "variants": [
+          {
+            "file": "hotel-management-reservations-480.webp",
+            "width": 480
+          },
+          {
+            "file": "hotel-management-reservations-960.webp",
+            "width": 960
+          },
+          {
+            "file": "hotel-management-reservations.webp",
+            "width": 980
+          }
+        ]
+      },
+      {
+        "file": "hotel-management-folio.webp",
+        "width": 1050,
+        "height": 500,
+        "caption": "Folio reconciliation · Offline fixture",
+        "alt": "Folio reconciliation window in the hotel application’s offline fixture.",
+        "variants": [
+          {
+            "file": "hotel-management-folio-480.webp",
+            "width": 480
+          },
+          {
+            "file": "hotel-management-folio-960.webp",
+            "width": 960
+          },
+          {
+            "file": "hotel-management-folio.webp",
+            "width": 1050
+          }
+        ]
+      }
+    ]
   }
 ]

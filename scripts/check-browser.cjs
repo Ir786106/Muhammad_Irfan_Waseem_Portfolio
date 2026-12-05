@@ -81,7 +81,7 @@ async function run() {
     await page.locator('[data-filter]').nth(1).click();
     assert.equal(await page.locator('[data-category]:visible').count(), 1);
     await page.locator('[data-filter]').first().click();
-    assert.equal(await page.locator('[data-category]:visible').count(), 7);
+    assert.equal(await page.locator('[data-category]:visible').count(), projects.length);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(base);
     const pause = page.getByRole('button', { name: /Pause motion/ });
