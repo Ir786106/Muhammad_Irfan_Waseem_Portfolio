@@ -1,5 +1,9 @@
 const assert = require('node:assert/strict');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { mkdir } = require('node:fs/promises');
+const { chromium, firefox, webkit } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const engine = process.env.PORTFOLIO_BROWSER || 'chromium';
+const browserType = { chromium, firefox, webkit }[engine];
+if (!browserType) throw new Error('Unknown browser engine: ' + engine);
 
 const base = process.env.PORTFOLIO_URL || 'http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio/';
 const widths = [320, 360, 375, 390, 414, 430, 480, 768, 1024, 1280, 1366, 1440, 1836, 1920, 2560];
@@ -7,15 +11,20 @@ const projects = require('../src/projects.json');
 const routes = ['', 'work/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
 
 async function run() {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, timeout: 40000 });
+  const browser = await browserType.launch({
+    executablePath: engine === 'chromium' ? process.env.CHROMIUM_PATH : undefined,
+    timeout: 40000
+  });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
-    const page = await browser.newPage({ reducedMotion: 'reduce' });
     const failures = [];
     page.on('pageerror', error => failures.push(error.message));
     page.on('requestfailed', request => {
       const reason = request.failure()?.errorText;
       // Resizing or navigating can cancel a superseded responsive image request.
-      if (reason !== 'net::ERR_ABORTED') failures.push(reason + ' ' + request.url());
+      if (!['net::ERR_ABORTED', 'NS_BINDING_ABORTED'].includes(reason)) {
+        failures.push(reason + ' ' + request.url());
+      }
     });
     page.on('response', response => {
       if (response.url().startsWith(base) && response.status() >= 400) {
@@ -105,8 +114,12 @@ async function run() {
     await degraded.goto(base);
     assert.ok(await degraded.getByRole('heading', { level: 1 }).isVisible());
     assert.deepEqual(failures, []);
-    console.log(JSON.stringify({ checked, failures, mobileMenu: true, theme: true, filters: true,
+    console.log(JSON.stringify({ engine, checked, failures, mobileMenu: true, theme: true, filters: true,
       pause: true, noJavaScript: true, missingDecoration: true }));
+  } catch (error) {
+    await mkdir('test-results', { recursive: true });
+    await page.screenshot({ path: 'test-results/' + engine + '-failure.png', timeout: 5000 }).catch(() => {});
+    throw error;
   } finally {
     await browser.close();
   }

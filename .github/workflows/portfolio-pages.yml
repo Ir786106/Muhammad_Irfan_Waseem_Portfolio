@@ -10,6 +10,7 @@ on:
       - 'scripts/**'
       - 'cms/**'
       - 'package.json'
+      - 'package-lock.json'
       - 'Dockerfile'
   pull_request:
     branches: [main]
@@ -36,9 +37,43 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           path: dist
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      PORTFOLIO_BROWSER: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps "$PORTFOLIO_BROWSER"
+      - name: Check routes, responsive layout and interactions
+        run: |
+          set -o pipefail
+          mkdir -p test-results
+          node scripts/preview.mjs > test-results/preview.log 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio/
+          node scripts/check-browser.cjs 2>&1 | tee test-results/browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.engine }}
+          path: test-results/
+          if-no-files-found: ignore
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, browser]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -49,10 +84,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check public Pages endpoints
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base="${PAGES_URL%/}"
+          for path in "" "work/" "work/hotel-management-system/" "sitemap.xml" "googleecadef12265f7cba.html"; do
+            curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 2 --max-time 10 --output /dev/null "$base/$path"
+          done
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [build, browser]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -77,7 +120,7 @@ jobs:
 
   container:
     if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, browser]
     runs-on: ubuntu-latest
     permissions:
       contents: read

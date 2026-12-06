@@ -49,6 +49,13 @@ const toolkit = [
     "<rect x=\"3\" y=\"4\" width=\"18\" height=\"6\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"6\" rx=\"1\"/><path d=\"M7 7h.01M7 17h.01\"/>"
   ],
   [
+    "Desktop development",
+    ["Java 21", "Swing", "FlatLaf", "JDBC", "MySQL"],
+    "hotel-management-system",
+    "Hotel Management System",
+    "<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4\"/>"
+  ],
+  [
     "Databases and storage",
     [
       "Firestore",

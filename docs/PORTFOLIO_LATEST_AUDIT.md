@@ -34,3 +34,22 @@ Release assets were checked by HTTP request headers and GitHub metadata. The ins
 - Playwright on Edge passed 280 route, width, and theme checks across 10 routes, 14 widths from 320 to 2560 px and both color schemes. The suite reported zero failures.
 - Focused tests at 320, 390, 768 and 1440 px checked the résumé response, Food Fight artwork ratio, Downloads deep link, keyboard expansion of SHA-256 details and horizontal overflow.
 - The EduQuest lightbox passed Enter, arrow keys, Previous, synthetic touch swipe, Escape, focus restoration and direct image navigation with JavaScript disabled.
+
+## Evidence and browser CI upgrade
+
+The current portfolio has eight public project case studies. Hotel Management System includes repository-backed evidence and offline interface captures. Other case studies should retain their concept labels until equivalent authentic captures or recorded walkthroughs are available.
+
+| Area | Previous behavior | Upgrade |
+| --- | --- | --- |
+| Browser verification | The Playwright script ran on demand with Chromium. | The Pages workflow runs Chromium, Firefox and WebKit before deployment and publishing. Failed runs retain logs and a screenshot when available. |
+| Release archive | Source archives included the npm manifest. | Source archives also include the npm dependency lockfile. |
+| Production endpoint checks | The Pages job finished when the deploy action returned. | The job now requests the homepage, work archive, Hotel case study, sitemap and Google verification URL after deployment. |
+| Desktop development | Hotel technologies were listed in the case study. | The homepage toolkit also lists Java 21, Swing, FlatLaf, JDBC and MySQL, with a link to the project. |
+
+### Production baseline
+
+The current production homepage, work archive and all eight case studies returned HTTP 200 with no redirects. The verification HTML and project-level robots.txt returned HTTP 200. The sitemap returned HTTP 200 as XML and contained ten URLs with a Googlebot user-agent request. The hostname-level robots.txt returned HTTP 404. The user-agent request establishes what the host served to the request. Google Search Console and Google-selected canonicals require property access.
+
+### Open items
+
+Authentic product captures and demos, verified internship deliverables and individual contributions, and measured project outcomes require source evidence. A hosted contact submission still needs a configured delivery service. The existing HTTPS origin and base-path options support custom builds. Production custom-domain routing, analytics activation, and field performance were outside this verification.
