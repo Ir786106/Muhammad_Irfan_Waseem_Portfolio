@@ -36,7 +36,7 @@ async function run() {
     });
     let checked = 0;
     for (const route of routes) {
-      assert.equal((await page.goto(base + route)).status(), 200);
+      assert.equal((await page.goto(base + route, { waitUntil: 'domcontentloaded' })).status(), 200);
       for (const colorScheme of ['dark', 'light']) {
         await page.emulateMedia({ colorScheme });
         for (const width of widths) {
@@ -59,13 +59,13 @@ async function run() {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     for (const project of projects) {
-      await page.goto(base);
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
       await page.getByRole('link', { name: 'Read the ' + project.title + ' case study' }).click();
       assert.equal(page.url(), base + 'work/' + project.id + '/');
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), project.title);
       assert.equal(await page.locator('.case-header .project-cover img').evaluate(async image => (await image.decode(), image.naturalWidth > 0)), true);
     }
-    await page.goto(base + 'work/hire-ready/');
+    await page.goto(base + 'work/hire-ready/', { waitUntil: 'domcontentloaded' });
     const opener = page.getByRole('link', { name: 'Enlarge Light interface concept' });
     await opener.click();
     const viewer = page.getByRole('dialog');
@@ -78,7 +78,7 @@ async function run() {
     await viewer.waitFor({ state: 'hidden' });
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Enlarge Light interface concept');
     assert.equal(await page.locator('html').evaluate(root => root.classList.contains('capture-open')), false);
-    await page.goto(base);
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
     const menu = page.getByRole('button', { name: 'Open navigation' });
     await menu.click();
     await page.keyboard.press('Escape');
@@ -86,7 +86,7 @@ async function run() {
     assert.ok(await menu.evaluate(element => document.activeElement === element));
     await page.locator('[data-theme-toggle]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-    await page.goto(base + 'work/');
+    await page.goto(base + 'work/', { waitUntil: 'domcontentloaded' });
     const search = page.getByRole('searchbox', { name: 'Search projects' });
     await search.fill('hotel swing');
     assert.equal(await page.locator('[data-category]:visible').count(), 1);
@@ -98,7 +98,7 @@ async function run() {
     await page.locator('[data-filter]').first().click();
     assert.equal(await page.locator('[data-category]:visible').count(), projects.length);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(base);
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
     const pause = page.getByRole('button', { name: /Pause motion/ });
     await pause.click();
     assert.equal(await pause.getAttribute('aria-pressed'), 'true');
