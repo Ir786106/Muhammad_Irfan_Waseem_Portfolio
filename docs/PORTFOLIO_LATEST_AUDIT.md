@@ -53,3 +53,11 @@ The current production homepage, work archive and all eight case studies returne
 ### Open items
 
 Authentic product captures and demos, verified internship deliverables and individual contributions, and measured project outcomes require source evidence. A hosted contact submission still needs a configured delivery service. The existing HTTPS origin and base-path options support custom builds. Production custom-domain routing, analytics activation, and field performance were outside this verification.
+
+## Editorial redesign
+
+D.A.D. Home and Big Blue returned HTTP 200 in Edge. At 390 px, both used a 350 px heading measure with a 20 px gutter. The reference home hero measured about 31 px with a 1.0 line height. The Big Blue hero measured 34 px with a 51 px line height. Big Blue sequences a single project introduction, large visuals, short narrative sections, and a contact close. The portfolio uses its existing Georgia and system type stack with original artwork.
+
+The homepage gives each featured project a wide image, followed by its role, status and case-study links. The development process follows Selected Work and precedes capabilities and profile. Profile, Skills and Contact have direct routes with unique metadata and sitemap entries. Existing homepage anchors remain available for old links. The Contact page uses the existing copy and email-draft flow.
+
+Before screenshots of the reference home, Big Blue and live portfolio are in the ignored test-results/design-before folder. Some narrow captures timed out while loading. After screenshots of the local build are in test-results/design-after. The static suite covers routing, metadata, assets, old routes, and the Google verification file.

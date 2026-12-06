@@ -1,6 +1,6 @@
 import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { home, work, study, notFound, redirect } from '../src/pages.mjs';
+import { home, work, profilePage, skills, contact, study, notFound, redirect } from '../src/pages.mjs';
 import { legacy, origin } from '../src/config.mjs';
 import { applyPublishedSnapshot } from '../cms/published.mjs';
 import { resolveProjectArtwork } from '../cms/github-artwork.mjs';
@@ -18,6 +18,9 @@ const { projects, images } = artworkPath
 const publicPages = new Map([
   ['index.html', home(projects)],
   ['work/index.html', work(projects)],
+  ['profile/index.html', profilePage()],
+  ['skills/index.html', skills()],
+  ['contact/index.html', contact()],
   ...projects.map((project, index) => [
     'work/' + project.id + '/index.html',
     study(project, projects[(index + 1) % projects.length], projects[(index + projects.length - 1) % projects.length])

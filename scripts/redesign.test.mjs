@@ -12,7 +12,9 @@ test('Home delivers its full-bleed scene and profile as static HTML', async () =
   assert.match(page, /class="seated-scene" aria-hidden="true"[\s\S]*?assets\/hero-ledge.webp[\s\S]*?data-character/);
   assert.match(page, /<h1 id="hero-title">Building software that/);
   assert.match(page, /href="\.[/]#experience"/);
-  assert.match(page, /href="\.[/]#skills"/);
+  assert.match(page, /href="\.[/]skills[/]"/);
+  assert.match(page, /href="\.[/]profile[/]"/);
+  assert.match(page, /href="\.[/]contact[/]"/);
   assert.ok(page.includes(profile.name));
   assert.match(page, /id="about"[\s\S]+assets\/about-portrait.webp/);
   assert.equal((page.match(/class="project-row"/g) || []).length, projects.filter(project => !project.additional).length);

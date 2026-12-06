@@ -8,7 +8,7 @@ if (!browserType) throw new Error('Unknown browser engine: ' + engine);
 const base = process.env.PORTFOLIO_URL || 'http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio/';
 const widths = [320, 360, 375, 390, 414, 430, 480, 768, 1024, 1280, 1366, 1440, 1836, 1920, 2560];
 const projects = require('../src/projects.json');
-const routes = ['', 'work/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
+const routes = ['', 'work/', 'profile/', 'skills/', 'contact/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
 
 async function run() {
   const browser = await browserType.launch({
