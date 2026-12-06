@@ -6,7 +6,7 @@ I build Flutter applications and full-stack systems for food delivery, inventory
 
 **[Live portfolio](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)** · **[Project case studies](#project-case-studies)** · **[Résumé](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/assets/resume.pdf)** · **[Local development](#local-development)**
 
-[![Build and deploy](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml) · [Release v5.1.1](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.1.1) · [MIT License](LICENSE)
+[![Build and deploy](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions/workflows/portfolio-pages.yml) · [Release v5.2.0](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.2.0) · [MIT License](LICENSE)
 
 [![Desktop preview of The Art of Engineering portfolio](docs/readme/desktop.webp)](https://ir786106.github.io/Muhammad_Irfan_Waseem_Portfolio/)
 
@@ -90,8 +90,8 @@ Open the [local portfolio](http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio
 
 GitHub Actions builds and checks the static site before deploying from `main` to the repository subpath on Pages. See the [Actions history](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/actions) and [deployments](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/deployments).
 
-- [v5.1.1 release](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.1.1) includes the [website ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.1.1/portfolio-v5.1.1-website.zip), [source ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.1.1/portfolio-v5.1.1-source.zip), and [SHA‑256 checksums](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.1.1/SHA256SUMS.txt).
-- [GitHub Packages](https://github.com/users/Ir786106/packages?repo_name=Muhammad_Irfan_Waseem_Portfolio) hosts the self-hosting image at `ghcr.io/ir786106/muhammad_irfan_waseem_portfolio:5.1.1`. Registry access depends on package permissions.
+- [v5.2.0 release](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/tag/v5.2.0) includes the [website ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.2.0/portfolio-v5.2.0-website.zip), [source ZIP](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.2.0/portfolio-v5.2.0-source.zip), and [SHA‑256 checksums](https://github.com/Ir786106/Muhammad_Irfan_Waseem_Portfolio/releases/download/v5.2.0/SHA256SUMS.txt).
+- [GitHub Packages](https://github.com/users/Ir786106/packages?repo_name=Muhammad_Irfan_Waseem_Portfolio) hosts the self-hosting image at `ghcr.io/ir786106/muhammad_irfan_waseem_portfolio:5.2.0`. Registry access depends on package permissions.
 
 ## Author and license
 
