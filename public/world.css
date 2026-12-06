@@ -424,3 +424,47 @@ html.capture-open { overflow:hidden; }
 .editorial-work .project-info { max-width: 66ch; padding-top: 0; }
 .process li a { display: inline-block; margin-top: .45rem; text-decoration: underline; }
 .contact-copy h1 { max-width: 15ch; }
+
+.archive-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: .8rem;
+  padding-block: 1.25rem 1.8rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.archive-controls[hidden] { display: none; }
+.archive-controls :is(label, .archive-select) { display: grid; gap: .35rem; margin: 0; min-width: 0; font-weight: 650; }
+.archive-controls :is(input, select) {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .6rem .75rem;
+  border: 1px solid var(--field);
+  border-radius: var(--quiet-radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+.archive-controls :is(.filters, [data-results], [data-empty-projects]) { grid-column: 1 / -1; margin: 0; }
+.archive-controls [data-results] { color: var(--muted); }
+.work-archive .archive-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.1rem, 3vw, 2.5rem); }
+.work-archive .archive-list h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); margin-bottom: .5rem; }
+.work-archive .project-cover img { aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
+.case-related { margin-top: 1.5rem; border-block-start: 1px solid var(--line); padding-block: 1.4rem; }
+
+@media (min-width: 821px) {
+  .editorial-work .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.25rem, 4vw, 4rem); }
+  .editorial-work .project-row:first-child { grid-column: 1 / -1; }
+  .editorial-work .project-row:not(:first-child) { align-content: start; padding-block: clamp(1.5rem, 3.5vw, 3.5rem); }
+  .editorial-work .project-row:not(:first-child) .project-title h3 { font-size: clamp(1.65rem, 3.4vw, 3rem); }
+}
+@media (max-width: 900px) {
+  .archive-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-archive .archive-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .archive-controls, .work-archive .archive-list { grid-template-columns: minmax(0, 1fr); }
+  .archive-controls > button { justify-self: start; }
+}

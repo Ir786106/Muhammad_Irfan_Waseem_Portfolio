@@ -1,5 +1,17 @@
 # Changelog
 
+## v6.0.0
+
+- Feature Food Fight first and reorganize the Selected Work grid.
+- Add combined archive filters, visible counts, and keyboard focus restoration when clearing filters.
+- Highlight project contributions and existing screenshots, add related project links, and keep the inquiry subject in email and clipboard drafts.
+- Extend browser checks to the requested V6 widths and landscape layouts.
+
+## v5.2.0
+
+- Add editorial project showcases and dedicated Profile, Skills, and Contact routes.
+- Gate publication on Chromium, Firefox, and WebKit and check public endpoints after Pages deployment.
+
 ## v5.1.1
 
 - Use the supplied Hotel Management System illustration on the project card and case study.

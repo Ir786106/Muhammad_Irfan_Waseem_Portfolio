@@ -6,7 +6,12 @@ const browserType = { chromium, firefox, webkit }[engine];
 if (!browserType) throw new Error('Unknown browser engine: ' + engine);
 
 const base = process.env.PORTFOLIO_URL || 'http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio/';
-const widths = [320, 360, 375, 390, 414, 430, 480, 768, 1024, 1280, 1366, 1440, 1836, 1920, 2560];
+const widths = [320, 360, 375, 390, 393, 414, 430, 480, 600, 768, 820, 1024, 1280, 1366, 1440, 1536, 1836, 1920, 2560];
+const viewports = [
+  ...widths.map(width => ({ width, height: width <= 480 ? 844 : 900 })),
+  { width: 844, height: 390 },
+  { width: 1024, height: 768 }
+];
 const projects = require('../src/projects.json');
 const routes = ['', 'work/', 'profile/', 'skills/', 'contact/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
 
@@ -36,11 +41,12 @@ async function run() {
     });
     let checked = 0;
     for (const route of routes) {
-      assert.equal((await page.goto(base + route, { waitUntil: 'domcontentloaded' })).status(), 200);
+      assert.equal((await page.goto(base + route, { waitUntil: 'domcontentloaded' })).status(), 200, route || 'homepage');
       for (const colorScheme of ['dark', 'light']) {
         await page.emulateMedia({ colorScheme });
-        for (const width of widths) {
-          await page.setViewportSize({ width, height: width <= 480 ? 844 : 900 });
+        for (const viewport of viewports) {
+          const { width, height } = viewport;
+          await page.setViewportSize(viewport);
           const state = await page.evaluate(() => {
             const ledge = document.querySelector('.scene-ledge');
             const ratio = ledge?.getBoundingClientRect();
@@ -50,8 +56,8 @@ async function run() {
               ratio: ratio ? ratio.width / ratio.height : null
             };
           });
-          assert.equal(state.overflow, false, `${route} ${width} ${colorScheme} overflow`);
-          assert.equal(state.broken, 0, `${route} ${width} ${colorScheme} image load`);
+          assert.equal(state.overflow, false, `${route} ${width}x${height} ${colorScheme} overflow`);
+          assert.equal(state.broken, 0, `${route} ${width}x${height} ${colorScheme} image load`);
           if (state.ratio) assert.ok(Math.abs(state.ratio - 1.5) < 0.01);
           checked++;
         }
@@ -60,7 +66,10 @@ async function run() {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const project of projects) {
       await page.goto(base, { waitUntil: 'domcontentloaded' });
-      await page.getByRole('link', { name: 'Read the ' + project.title + ' case study' }).click();
+      await Promise.all([
+        page.waitForURL(base + 'work/' + project.id + '/', { waitUntil: 'domcontentloaded' }),
+        page.getByRole('link', { name: 'Read the ' + project.title + ' case study' }).click({ noWaitAfter: true })
+      ]);
       assert.equal(page.url(), base + 'work/' + project.id + '/');
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), project.title);
       assert.equal(await page.locator('.case-header .project-cover img').evaluate(async image => (await image.decode(), image.naturalWidth > 0)), true);
@@ -91,12 +100,22 @@ async function run() {
     await search.fill('hotel swing');
     assert.equal(await page.locator('[data-category]:visible').count(), 1);
     await page.getByRole('button', { name: 'Mobile app', exact: true }).click();
-    assert.ok(await page.getByText('No projects match your search.').isVisible());
+    assert.ok(await page.getByText(/No projects match your search/).isVisible());
     await search.clear();
     await page.locator('[data-filter]').nth(1).click();
     assert.equal(await page.locator('[data-category]:visible').count(), 1);
     await page.locator('[data-filter]').first().click();
+    await page.getByLabel('Technology', { exact: true }).selectOption('Java 21');
+    await page.getByLabel('Development status').selectOption({ label: 'Public Java beta · v0.1.2-beta.1' });
+    assert.equal(await page.locator('[data-category]:visible').count(), 1);
+    assert.equal(await page.locator('[data-category]:visible h2').textContent(), 'Hotel Management System');
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    assert.ok(await search.evaluate(element => document.activeElement === element));
     assert.equal(await page.locator('[data-category]:visible').count(), projects.length);
+    await page.locator('.work-archive .project-cover img').evaluateAll(images => Promise.all(images.map(image => {
+      image.loading = 'eager';
+      return image.decode();
+    })));
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     const pause = page.getByRole('button', { name: /Pause motion/ });

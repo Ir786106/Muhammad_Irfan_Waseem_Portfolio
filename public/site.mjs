@@ -57,35 +57,52 @@ nav.addEventListener('click', event => {
 });
 narrow.addEventListener('change', () => setMenu(false));
 
-const filters = document.querySelector('[data-filters]');
-if (filters) {
-  filters.hidden = false;
-  const buttons = [...filters.querySelectorAll('button')];
-  const cards = [...document.querySelectorAll('[data-category]')];
-  const search = document.querySelector('[data-project-search]');
-  const input = search.querySelector('input');
-  const entries = cards.map(card => [card, card.textContent.toLowerCase().replace(/\s+/g, ' ')]);
+const controls = document.querySelector('[data-project-controls]');
+if (controls) {
+  controls.hidden = false;
+  const categoryButtons = [...controls.querySelectorAll('[data-filter]')];
+  const search = controls.querySelector('input');
+  const technology = controls.querySelector('[data-technology]');
+  const status = controls.querySelector('[data-status]');
+  const empty = controls.querySelector('[data-empty-projects]');
+  const results = controls.querySelector('[data-results]');
+  const entries = [...document.querySelectorAll('.work-archive [data-category]')].map(card => ({
+    card, text: card.textContent.toLowerCase(), technologies: JSON.parse(card.dataset.technologies)
+  }));
   let category = 'All';
-  search.hidden = false;
+
   function update() {
-    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    for (const [card, text] of entries) {
-      card.hidden = (category !== 'All' && card.dataset.category !== category) || !terms.every(term => text.includes(term));
+    const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const { card, text, technologies } of entries) {
+      const matches = (category === 'All' || category === card.dataset.category)
+        && (!technology.value || technologies.includes(technology.value))
+        && (!status.value || status.value === card.dataset.statusValue)
+        && terms.every(term => text.includes(term));
+      card.hidden = !matches;
+      if (matches) count++;
     }
-    const count = cards.filter(card => !card.hidden).length;
-    document.querySelector('[data-empty-projects]').hidden = count > 0;
-    const archiveHeading = document.querySelector('.archive-heading');
-    archiveHeading.hidden = !document.querySelector('.archive-list [data-category]:not([hidden])');
-    document.querySelector('[data-results]').textContent = count + (count === 1 ? ' project shown.' : ' projects shown.');
+    empty.hidden = count !== 0;
+    const label = count === 1 ? 'project' : 'projects';
+    results.textContent = count + ' of ' + entries.length + ' ' + label + ' shown.';
   }
-  input.addEventListener('input', update);
-  filters.addEventListener('click', event => {
-    const button = event.target.closest('[data-filter]');
-    if (!button) return;
+
+  function selectCategory(button) {
     category = button.dataset.filter;
-    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    for (const item of categoryButtons) item.setAttribute('aria-pressed', String(item === button));
     update();
+  }
+
+  search.addEventListener('input', update);
+  technology.addEventListener('change', update);
+  status.addEventListener('change', update);
+  for (const button of categoryButtons) button.addEventListener('click', () => selectCategory(button));
+  controls.querySelector('[data-clear-filters]').addEventListener('click', () => {
+    search.value = technology.value = status.value = '';
+    selectCategory(categoryButtons[0]);
+    search.focus();
   });
+  update();
 }
 
 const copy = document.querySelector('[data-copy]');
@@ -155,7 +172,7 @@ if (mediaPointer.matches) {
 const inquiry = document.querySelector('[data-inquiry]');
 if (inquiry) {
   inquiry.hidden = false;
-  const { name, message } = inquiry.elements;
+  const { name, subject, message } = inquiry.elements;
   const status = inquiry.querySelector('[data-inquiry-status]');
   const manual = inquiry.querySelector('[data-inquiry-manual]');
   const draft = manual.querySelector('textarea');
@@ -164,10 +181,11 @@ if (inquiry) {
     name.setCustomValidity(name.value && !name.value.trim() ? 'Enter your full name.' : '');
     message.setCustomValidity(message.value && message.value.trim().length < 10
       ? 'Enter at least 10 characters for your message.' : '');
+    subject.setCustomValidity(subject.value && !subject.value.trim() ? 'Enter a subject.' : '');
     if (!inquiry.reportValidity()) return;
     const fields = new FormData(inquiry);
     return {
-      subject: fields.get('type') + ' — Portfolio inquiry',
+      subject: fields.get('type') + ' — ' + subject.value.trim(),
       body: [
         'Name: ' + fields.get('name').trim(),
         'Email: ' + fields.get('email').trim(),
@@ -177,7 +195,7 @@ if (inquiry) {
   }
 
   inquiry.addEventListener('input', event => {
-    if (event.target === name || event.target === message) event.target.setCustomValidity('');
+    if ([name, subject, message].includes(event.target)) event.target.setCustomValidity('');
     status.textContent = '';
     manual.hidden = true;
     draft.value = '';
