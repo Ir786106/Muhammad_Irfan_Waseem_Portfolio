@@ -63,6 +63,8 @@ flowchart LR
 
 ## Testing and verification
 
+The [portfolio upgrade report](docs/PORTFOLIO_UPGRADE_REPORT.md) records the V6 candidate changes, verification, and deployment and rollback steps.
+
 The [latest documented audit](docs/PORTFOLIO_LATEST_AUDIT.md) records 25 automated tests and 280 Edge checks across 10 routes, 14 viewport widths from 320–2560 px, and both themes. It covers keyboard interaction, reduced motion, and case-study deep links. The audit also documents its testing limits.
 
 ## Local development

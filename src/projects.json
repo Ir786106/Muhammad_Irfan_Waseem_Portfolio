@@ -1,4 +1,5 @@
 [
+
   {
     "id": "food-fight",
     "status": "Published release · v1.8.0 stable",
@@ -224,192 +225,6 @@
     ]
   },
   {
-    "id": "mandi-pro-erp",
-    "status": "Working source repository",
-    "problem": "Grain-market businesses need digital records for stock, trade and finance.",
-    "role": "Built a cross-platform Flutter ERP interface backed by Firebase.",
-    "result": "The public repository includes stock, purchase, sales, party ledger, role and reporting workflows.",
-    "description": "Flutter and Firebase ERP for grain inventory, purchases, sales and ledgers.",
-    "tags": [
-      "Flutter",
-      "Firebase",
-      "ERP"
-    ],
-    "features": [
-      "Inventory and stock management",
-      "Purchase and sales entries",
-      "Customer, supplier and cash ledgers"
-    ],
-    "repo": "https://github.com/Ir786106/mandi-pro-erp",
-    "number": "03",
-    "title": "Mandi Pro ERP",
-    "type": "Enterprise system",
-    "tone": "sand",
-    "symbol": "Grain market records",
-    "flow": [
-      "Record purchase",
-      "Update stock",
-      "Record sale",
-      "Review ledgers"
-    ],
-    "architecture": "Flutter screens use GetX controllers and Firebase services. Cloud Firestore stores product, party, purchase, sale, ledger and inventory records. Firebase Authentication identifies staff and Firebase Storage supports backups.",
-    "tradeoffs": "The project describes owner, accountant, cashier and viewer roles. Purchase and sale workflows link stock, ledger and party balances. Offline mode and multi-branch support are listed as future work.",
-    "verification": "The public README documents workflows and build instructions. Commercial deployment and operational results are unverified.",
-    "source": "https://github.com/Ir786106/mandi-pro-erp/blob/main/README.md",
-    "users": "Grain traders and the staff responsible for purchasing, stock, sales and bookkeeping.",
-    "security": "The project documents four staff roles and restricts restore to owners. Balance invariants need environment-specific verification.",
-    "nextStep": "Offline operation and multi-branch support are roadmap items.",
-    "dataModel": "Firestore records cover products, parties, purchases, sales, ledgers and stock movement. The README describes purchase and sale flows that update stock and party balances.",
-    "integration": "Flutter uses GetX and Firebase services for staff identity, records and backups.",
-    "technicalSource": "https://github.com/Ir786106/mandi-pro-erp/blob/main/README.md",
-    "proof": {
-      "heading": "A recorded trade updates stock and party balances together",
-      "summary": "Purchase and sale controllers queue Firestore writes for the trade, stock movement and supplier or customer balance before committing the batch.",
-      "diagramTitle": "Trade and inventory writes",
-      "layers": [
-        [
-          "Purchase or sale",
-          "Calculate invoice and balance impact"
-        ],
-        [
-          "Firestore batch",
-          "Queue transaction, stock and party writes"
-        ],
-        [
-          "Ledger and stock",
-          "Record the trade and inventory movement"
-        ]
-      ],
-      "verification": "Source review confirmed the controller write paths and an early return when the stock-out check fails. Concurrent stock correctness, ledger reconciliation and financial compliance were not independently validated.",
-      "references": [
-        {
-          "label": "Purchase write path",
-          "href": "https://github.com/Ir786106/mandi-pro-erp/blob/aa6d9c20c679eeb2bc0220ec7f2f6705102646bb/lib/controllers/purchase_controller.dart"
-        },
-        {
-          "label": "Sale write path",
-          "href": "https://github.com/Ir786106/mandi-pro-erp/blob/aa6d9c20c679eeb2bc0220ec7f2f6705102646bb/lib/controllers/sale_controller.dart"
-        }
-      ]
-    },
-    "showcase": [
-      {
-        "file": "mandi-pro-erp-showcase.webp",
-        "width": 1672,
-        "height": 941,
-        "caption": "Grain management concept",
-        "alt": "Mandi Pro ERP concept showing a desktop dashboard and mobile stock and sales workflows.",
-        "variants": [
-          {
-            "file": "mandi-pro-erp-showcase-480.webp",
-            "width": 480
-          },
-          {
-            "file": "mandi-pro-erp-showcase-960.webp",
-            "width": 960
-          },
-          {
-            "file": "mandi-pro-erp-showcase.webp",
-            "width": 1672
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "teamsync",
-    "status": "Working prototype",
-    "problem": "Teams need workspace isolation, assigned tasks and project visibility.",
-    "role": "Developed the MERN and TypeScript project structure and product workflows.",
-    "result": "The repository provides authentication, workspaces, projects, tasks, roles and filtering.",
-    "description": "A TypeScript multi-tenant MERN platform for workspaces and project tracking.",
-    "tags": [
-      "TypeScript",
-      "MERN",
-      "Mongoose"
-    ],
-    "features": [
-      "Google and email authentication",
-      "Multi-workspace and role management",
-      "Projects, tasks and analytics"
-    ],
-    "repo": "https://github.com/Ir786106/teamsync-saas",
-    "number": "04",
-    "title": "TeamSync SaaS",
-    "type": "Web app",
-    "tone": "slate",
-    "symbol": "Workspace collaboration",
-    "flow": [
-      "Create workspace",
-      "Invite team",
-      "Assign tasks",
-      "Review progress"
-    ],
-    "architecture": "React and TypeScript provide the client. An Express API and MongoDB through Mongoose implement the workspace data model, with session-based authentication and roles documented in the repository.",
-    "tradeoffs": "Owner, admin and member roles model different responsibilities. The README documents transactions for multi-document writes. Notifications, timelines and billing are on the roadmap.",
-    "verification": "The public repository documents local setup for the prototype. Production deployment and usage metrics are unverified.",
-    "source": "https://github.com/Ir786106/teamsync-saas/blob/main/README.md",
-    "users": "Teams that need workspace-level access, project tracking and task assignment.",
-    "security": "The README describes cookie sessions and workspace roles. Independent tenant isolation testing remains open.",
-    "nextStep": "Real-time notifications, timelines and billing are roadmap items.",
-    "dataModel": "Workspace membership, projects and tasks form the collaboration model. Tasks carry status, priority and assignment information.",
-    "integration": "The React client uses an Express API, backed by MongoDB and Mongoose. The repository documents session cookies and Mongoose transactions.",
-    "technicalSource": "https://github.com/Ir786106/teamsync-saas/blob/main/README.md",
-    "proof": {
-      "heading": "Workspace membership gates workspace reads",
-      "summary": "Express controllers look up the requester’s workspace membership before returning workspace data. Task records reference both a workspace and a project.",
-      "diagramTitle": "Workspace authorization and task ownership",
-      "layers": [
-        [
-          "Express route",
-          "Identify user and validate workspace ID"
-        ],
-        [
-          "Membership check",
-          "Read the role before workspace data"
-        ],
-        [
-          "Task model",
-          "Link each task to project and workspace"
-        ]
-      ],
-      "verification": "Source review confirmed membership checks on the reviewed workspace reads and the Mongoose task links. Full tenant isolation, concurrent changes and production operations remain unverified.",
-      "references": [
-        {
-          "label": "Workspace controller",
-          "href": "https://github.com/Ir786106/teamsync-saas/blob/324e7fab904f2b136bac31800c9c6337f13e00fe/backend/src/controllers/workspace.controller.ts"
-        },
-        {
-          "label": "Task schema",
-          "href": "https://github.com/Ir786106/teamsync-saas/blob/324e7fab904f2b136bac31800c9c6337f13e00fe/backend/src/models/task.model.ts"
-        }
-      ]
-    },
-    "showcase": [
-      {
-        "file": "teamsync-showcase.webp",
-        "width": 2048,
-        "height": 1280,
-        "caption": "Workspace concept",
-        "alt": "TeamSync concept showing desktop workspace analytics and a mobile task board.",
-        "variants": [
-          {
-            "file": "teamsync-showcase-480.webp",
-            "width": 480
-          },
-          {
-            "file": "teamsync-showcase-960.webp",
-            "width": 960
-          },
-          {
-            "file": "teamsync-showcase.webp",
-            "width": 2048
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "hotel-management-system",
     "title": "Hotel Management System",
     "type": "Desktop application",
@@ -532,7 +347,7 @@
         ]
       }
     ],
-    "number": "05",
+    "number": "03",
     "dataModel": "Rooms link to dated reservations and stays; guest profiles link to stays. Stay folios preserve arrival-time rates and track receipts, refunds, invoices and itemized invoice nights.",
     "integration": "The Swing front desk uses JDBC transactions to commit operational changes to MySQL.",
     "technicalSource": "https://github.com/Ir786106/Hotel-Management-System/blob/be23556a9147e3d42963cee3f474596303c9e6b0/README.md#architecture",
@@ -590,6 +405,192 @@
     "role": "Developed the desktop front-desk application, reservation and stay workflows, JDBC-backed persistence, folio operations and release documentation.",
     "security": "The repository documents salted PBKDF2-HMAC-SHA256 staff password verification and a dedicated MySQL runtime account. Reusable JDBC credentials in the desktop mean a server-side authorization boundary is still needed before production multi-workstation rollout.",
     "result": "Public prerelease v0.1.2-beta.1 publishes a thin Java JAR, POM and checksums. The repository reports successful hosted Windows packaging verification, disposable MySQL integration and secret scanning. Local Windows EXE, MSI and portable packages were generated but public installer distribution remains pending; live deployment is on hold."
+  },
+  {
+    "id": "teamsync",
+    "status": "Working prototype",
+    "problem": "Teams need workspace isolation, assigned tasks and project visibility.",
+    "role": "Developed the MERN and TypeScript project structure and product workflows.",
+    "result": "The repository provides authentication, workspaces, projects, tasks, roles and filtering.",
+    "description": "A TypeScript multi-tenant MERN platform for workspaces and project tracking.",
+    "tags": [
+      "TypeScript",
+      "MERN",
+      "Mongoose"
+    ],
+    "features": [
+      "Google and email authentication",
+      "Multi-workspace and role management",
+      "Projects, tasks and analytics"
+    ],
+    "repo": "https://github.com/Ir786106/teamsync-saas",
+    "number": "04",
+    "title": "TeamSync SaaS",
+    "type": "Web app",
+    "tone": "slate",
+    "symbol": "Workspace collaboration",
+    "flow": [
+      "Create workspace",
+      "Invite team",
+      "Assign tasks",
+      "Review progress"
+    ],
+    "architecture": "React and TypeScript provide the client. An Express API and MongoDB through Mongoose implement the workspace data model, with session-based authentication and roles documented in the repository.",
+    "tradeoffs": "Owner, admin and member roles model different responsibilities. The README documents transactions for multi-document writes. Notifications, timelines and billing are on the roadmap.",
+    "verification": "The public repository documents local setup for the prototype. Production deployment and usage metrics are unverified.",
+    "source": "https://github.com/Ir786106/teamsync-saas/blob/main/README.md",
+    "users": "Teams that need workspace-level access, project tracking and task assignment.",
+    "security": "The README describes cookie sessions and workspace roles. Independent tenant isolation testing remains open.",
+    "nextStep": "Real-time notifications, timelines and billing are roadmap items.",
+    "dataModel": "Workspace membership, projects and tasks form the collaboration model. Tasks carry status, priority and assignment information.",
+    "integration": "The React client uses an Express API, backed by MongoDB and Mongoose. The repository documents session cookies and Mongoose transactions.",
+    "technicalSource": "https://github.com/Ir786106/teamsync-saas/blob/main/README.md",
+    "proof": {
+      "heading": "Workspace membership gates workspace reads",
+      "summary": "Express controllers look up the requester’s workspace membership before returning workspace data. Task records reference both a workspace and a project.",
+      "diagramTitle": "Workspace authorization and task ownership",
+      "layers": [
+        [
+          "Express route",
+          "Identify user and validate workspace ID"
+        ],
+        [
+          "Membership check",
+          "Read the role before workspace data"
+        ],
+        [
+          "Task model",
+          "Link each task to project and workspace"
+        ]
+      ],
+      "verification": "Source review confirmed membership checks on the reviewed workspace reads and the Mongoose task links. Full tenant isolation, concurrent changes and production operations remain unverified.",
+      "references": [
+        {
+          "label": "Workspace controller",
+          "href": "https://github.com/Ir786106/teamsync-saas/blob/324e7fab904f2b136bac31800c9c6337f13e00fe/backend/src/controllers/workspace.controller.ts"
+        },
+        {
+          "label": "Task schema",
+          "href": "https://github.com/Ir786106/teamsync-saas/blob/324e7fab904f2b136bac31800c9c6337f13e00fe/backend/src/models/task.model.ts"
+        }
+      ]
+    },
+    "showcase": [
+      {
+        "file": "teamsync-showcase.webp",
+        "width": 2048,
+        "height": 1280,
+        "caption": "Workspace concept",
+        "alt": "TeamSync concept showing desktop workspace analytics and a mobile task board.",
+        "variants": [
+          {
+            "file": "teamsync-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "teamsync-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "teamsync-showcase.webp",
+            "width": 2048
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mandi-pro-erp",
+    "status": "Working source repository",
+    "problem": "Grain-market businesses need digital records for stock, trade and finance.",
+    "role": "Built a cross-platform Flutter ERP interface backed by Firebase.",
+    "result": "The public repository includes stock, purchase, sales, party ledger, role and reporting workflows.",
+    "description": "Flutter and Firebase ERP for grain inventory, purchases, sales and ledgers.",
+    "tags": [
+      "Flutter",
+      "Firebase",
+      "ERP"
+    ],
+    "features": [
+      "Inventory and stock management",
+      "Purchase and sales entries",
+      "Customer, supplier and cash ledgers"
+    ],
+    "repo": "https://github.com/Ir786106/mandi-pro-erp",
+    "number": "05",
+    "title": "Mandi Pro ERP",
+    "type": "Enterprise system",
+    "tone": "sand",
+    "symbol": "Grain market records",
+    "flow": [
+      "Record purchase",
+      "Update stock",
+      "Record sale",
+      "Review ledgers"
+    ],
+    "architecture": "Flutter screens use GetX controllers and Firebase services. Cloud Firestore stores product, party, purchase, sale, ledger and inventory records. Firebase Authentication identifies staff and Firebase Storage supports backups.",
+    "tradeoffs": "The project describes owner, accountant, cashier and viewer roles. Purchase and sale workflows link stock, ledger and party balances. Offline mode and multi-branch support are listed as future work.",
+    "verification": "The public README documents workflows and build instructions. Commercial deployment and operational results are unverified.",
+    "source": "https://github.com/Ir786106/mandi-pro-erp/blob/main/README.md",
+    "users": "Grain traders and the staff responsible for purchasing, stock, sales and bookkeeping.",
+    "security": "The project documents four staff roles and restricts restore to owners. Balance invariants need environment-specific verification.",
+    "nextStep": "Offline operation and multi-branch support are roadmap items.",
+    "dataModel": "Firestore records cover products, parties, purchases, sales, ledgers and stock movement. The README describes purchase and sale flows that update stock and party balances.",
+    "integration": "Flutter uses GetX and Firebase services for staff identity, records and backups.",
+    "technicalSource": "https://github.com/Ir786106/mandi-pro-erp/blob/main/README.md",
+    "proof": {
+      "heading": "A recorded trade updates stock and party balances together",
+      "summary": "Purchase and sale controllers queue Firestore writes for the trade, stock movement and supplier or customer balance before committing the batch.",
+      "diagramTitle": "Trade and inventory writes",
+      "layers": [
+        [
+          "Purchase or sale",
+          "Calculate invoice and balance impact"
+        ],
+        [
+          "Firestore batch",
+          "Queue transaction, stock and party writes"
+        ],
+        [
+          "Ledger and stock",
+          "Record the trade and inventory movement"
+        ]
+      ],
+      "verification": "Source review confirmed the controller write paths and an early return when the stock-out check fails. Concurrent stock correctness, ledger reconciliation and financial compliance were not independently validated.",
+      "references": [
+        {
+          "label": "Purchase write path",
+          "href": "https://github.com/Ir786106/mandi-pro-erp/blob/aa6d9c20c679eeb2bc0220ec7f2f6705102646bb/lib/controllers/purchase_controller.dart"
+        },
+        {
+          "label": "Sale write path",
+          "href": "https://github.com/Ir786106/mandi-pro-erp/blob/aa6d9c20c679eeb2bc0220ec7f2f6705102646bb/lib/controllers/sale_controller.dart"
+        }
+      ]
+    },
+    "showcase": [
+      {
+        "file": "mandi-pro-erp-showcase.webp",
+        "width": 1672,
+        "height": 941,
+        "caption": "Grain management concept",
+        "alt": "Mandi Pro ERP concept showing a desktop dashboard and mobile stock and sales workflows.",
+        "variants": [
+          {
+            "file": "mandi-pro-erp-showcase-480.webp",
+            "width": 480
+          },
+          {
+            "file": "mandi-pro-erp-showcase-960.webp",
+            "width": 960
+          },
+          {
+            "file": "mandi-pro-erp-showcase.webp",
+            "width": 1672
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "saqib-shop",

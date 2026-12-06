@@ -98,6 +98,7 @@ test('Inquiry copy keeps the entered text available when clipboard access fails'
   const source = await readFile(new URL('../public/site.mjs', import.meta.url), 'utf8');
   const handlers = new Map();
   const name = { value: 'QA Visitor', setCustomValidity() {} };
+  const subject = { value: 'Project discussion', setCustomValidity() {} };
   const message = { value: 'A genuine local test inquiry.', setCustomValidity() {} };
   const feedback = { textContent: '' };
   const draft = { value: '', focus() {}, select() {} };
@@ -108,7 +109,7 @@ test('Inquiry copy keeps the entered text available when clipboard access fails'
   ]);
   let valid = false;
   const form = {
-    elements: { name, message }, dataset: { email: 'portfolio@example.com' },
+    elements: { name, subject, message }, dataset: { email: 'portfolio@example.com' },
     reportValidity: () => valid, querySelector: selector => selectors.get(selector),
     addEventListener: (event, callback) => handlers.set(event, callback)
   };
@@ -127,7 +128,7 @@ test('Inquiry copy keeps the entered text available when clipboard access fails'
   assert.equal(copied, undefined);
   valid = true;
   await handlers.get('copy')();
-  assert.match(copied, /Subject: Collaboration/);
+  assert.match(copied, /Subject: Collaboration — Project discussion/);
   assert.ok(copied.includes(message.value));
   assert.equal(feedback.textContent, 'Inquiry copied.');
   deny = true;

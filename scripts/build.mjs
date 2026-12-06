@@ -23,7 +23,7 @@ const publicPages = new Map([
   ['contact/index.html', contact()],
   ...projects.map((project, index) => [
     'work/' + project.id + '/index.html',
-    study(project, projects[(index + 1) % projects.length], projects[(index + projects.length - 1) % projects.length])
+    study(project, projects[(index + 1) % projects.length], projects[(index + projects.length - 1) % projects.length], projects)
   ]),
 ]);
 const pages = new Map([

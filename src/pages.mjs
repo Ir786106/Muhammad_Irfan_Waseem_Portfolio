@@ -225,9 +225,9 @@ function projectShowcase(project, root) {
 }
 
 function cards(projects, root, heading = 'h3') {
-  return `<div class="project-list">${projects.map(project => `<article class="project-row"${project.tone ? ` data-tone="${escape(project.tone)}"` : ''} data-category="${escape(project.type)}">
+  return `<div class="project-list">${projects.map((project, index) => `<article class="project-row"${project.tone ? ` data-tone="${escape(project.tone)}"` : ''} data-category="${escape(project.type)}">
 <header class="project-title">${project.number ? `<span class="eyebrow">${escape(project.number)}</span>` : ''}<${heading}><a href="${root}work/${project.id}/">${escape(project.title)}</a></${heading}></header>
-${projectVisual(project, root, { linked: true, fullWidth: true })}
+${projectVisual(project, root, { linked: true, fullWidth: index === 0 })}
 <div class="project-info"><p class="eyebrow">${escape(project.type)} · ${escape(project.status)}</p>
 <p class="project-description">${escape(project.description)}</p>${project.role ? `<p class="project-role">${escape(project.role)}</p>` : ''}${chips(project.tags.slice(0, 3))}
 ${project.proof ? `<p class="project-proof"><strong>${escape(project.proof.heading)}</strong><a href="${root}work/${project.id}/#engineering" aria-label="Engineering evidence for ${escape(project.title)}">Engineering evidence ${arrow}</a></p>` : ''}
@@ -290,6 +290,7 @@ function contactSection(root, heading = 'h2') {
 <div class="inquiry-fields"><label>Full name <input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="160"></label>
 <label class="inquiry-wide">Inquiry type <select name="type" required><option value="">Choose an inquiry type</option><option>Flutter / Mobile App Development</option><option>Web Development</option><option>Full-Stack Development</option><option>Freelance Project</option><option>Internship or Job Opportunity</option><option>Collaboration</option><option>General Inquiry</option><option>Other</option></select></label>
+<label class="inquiry-wide">Subject <input name="subject" required maxlength="120"></label>
 <label class="inquiry-wide">Message <textarea name="message" rows="4" required minlength="10" maxlength="700"></textarea></label></div>
 <button type="submit" class="button primary">Open email draft ${arrow}</button><button type="button" class="button" data-inquiry-copy>Copy inquiry</button><p data-inquiry-status role="status"></p><label data-inquiry-manual hidden>Copy your inquiry manually <textarea readonly rows="5"></textarea></label>
 </form></div></section>`;
@@ -307,13 +308,13 @@ export function contact() {
   return layout({ title: 'Contact', description: 'Contact Muhammad Irfan Waseem for development projects, collaborations and professional opportunities.', route: 'contact/', root: '../', body: contactSection('../', 'h1') });
 }
 
-function archiveRows(projects, root) {
-  return `<div class="archive-list">${projects.map(project => `<article data-category="${escape(project.type)}">
+function archiveRows(projects, root, { archive = false } = {}) {
+  return `<div class="archive-list">${projects.map(project => `<article data-category="${escape(project.type)}" data-status-value="${escape(project.status)}" data-technologies="${escape(JSON.stringify(project.tags))}">
   ${projectVisual(project, root, { linked: true })}
-  <h3><a href="${root}work/${project.id}/">${escape(project.title)}</a></h3>
-  <p class="eyebrow">${escape(project.type)} · ${escape(project.status)}</p>
+  <${archive ? "h2" : "h3"}><a href="${root}work/${project.id}/">${escape(project.title)}</a></${archive ? "h2" : "h3"}>
+  <p class="eyebrow">${archive && !project.additional ? "Featured · " : ""}${escape(project.type)} · ${escape(project.status)}</p>
   <p>${escape(project.description)}</p>${chips(project.tags)}
-  <div class="project-actions"><a href="${root}work/${project.id}/">Read case study ${arrow}</a><a href="${escape(project.repo)}">Repository ${arrow}</a></div></article>`).join('')}</div>`;
+  <div class="project-actions"><a href="${root}work/${project.id}/">Read case study ${arrow}</a><a href="${escape(project.repo)}">Repository ${arrow}</a>${project.release ? `<a href="${escape(project.release)}">Release ${arrow}</a>` : ""}</div></article>`).join('')}</div>`;
 }
 export function redirect(target, route) {
   const destination = '../'.repeat(route.split('/').filter(Boolean).length) + target;
@@ -321,7 +322,23 @@ export function redirect(target, route) {
 }
 
 export function work(projects) {
-  return layout({title:'All projects',description:'Case studies on Flutter, Firebase, grain-market software and multi-tenant web applications.',route:'work/',root:'../',body:`<section class="section shell inside"><p class="eyebrow">Portfolio / Project index</p><h1>All projects.</h1><p class="lead">Mobile products, operational systems, and web software.</p><label class="archive-search" data-project-search hidden>Search projects <input type="search" placeholder="Title, technology, or status"></label><div class="filters" data-filters hidden aria-label="Project filters">${['All',...new Set(projects.map(project=>project.type))].map((filter,index)=>`<button type="button" class="button" data-filter="${filter}" aria-pressed="${index===0}">${filter}</button>`).join('')}</div><p class="sr-only" data-results role="status"></p><p data-empty-projects hidden>No projects match your search. Try another term or category.</p>${cards(projects.filter(project => !project.additional),'../','h2')}<h2 class="archive-heading">Additional repositories</h2>${archiveRows(projects.filter(project => project.additional),'../')}</section>`});
+  const categoryButtons = ['All', ...new Set(projects.map(project => project.type))];
+  const technologies = [...new Set(projects.flatMap(project => project.tags))].sort((a, b) => a.localeCompare(b));
+  const statuses = [...new Set(projects.map(project => project.status))];
+  const options = values => values.map(value => `<option>${escape(value)}</option>`).join('');
+  return layout({title:'All projects',description:'Case studies on Flutter, Firebase, grain-market software and multi-tenant web applications.',route:'work/',root:'../',body:`
+<section class="section shell inside work-archive">
+<h1>All projects.</h1><p class="lead">Mobile products, operational systems, and web software.</p>
+<div class="archive-controls" data-project-controls hidden>
+<label class="archive-search" data-project-search>Search projects <input type="search" placeholder="Title, technology, or status"></label>
+<div class="archive-select"><label for="archive-technology">Technology</label><select id="archive-technology" data-technology><option value="">All technologies</option>${options(technologies)}</select></div>
+<div class="archive-select"><label for="archive-status">Development status</label><select id="archive-status" data-status><option value="">All statuses</option>${options(statuses)}</select></div>
+<button class="button" type="button" data-clear-filters>Clear filters</button>
+<div class="filters" data-filters role="group" aria-label="Project categories">${categoryButtons.map((filter, index) => `<button type="button" class="button" data-filter="${escape(filter)}" aria-pressed="${index === 0}">${escape(filter)}</button>`).join('')}</div>
+<p data-results role="status"></p><p data-empty-projects hidden>No projects match your search. Change a filter or clear all filters.</p>
+</div>
+${archiveRows(projects, '../', { archive: true })}
+</section>`});
 }
 
 function releaseCenter(project) {
@@ -338,10 +355,12 @@ function releaseCenter(project) {
   </div></section>`;
 }
 
-export function study(project, next, previous) {
+export function study(project, next, previous, projects = []) {
   const root = '../../';
   const route = 'work/' + project.id + '/';
   const title = escape(project.title);
+  const related = projects.filter(candidate => candidate.id !== project.id
+    && (candidate.type === project.type || candidate.tags.some(tag => project.tags.includes(tag)))).slice(0, 3);
   const previousLink = previous ? `<a class="next-project" href="../${previous.id}/"><span class="eyebrow">Previous case study</span><strong>${escape(previous.title)}</strong></a>` : '';
   return layout({
     title: project.title,
@@ -370,11 +389,13 @@ export function study(project, next, previous) {
   ${project.role ? `<div><dt>My role</dt><dd>${escape(project.role)}</dd></div>` : ''}
   <div><dt>Technology</dt><dd>${chips(project.tags)}</dd></div></dl>
 </header>
-<nav class="case-jumps" aria-label="In this case study"><a href="#overview">Overview</a>${project.roles ? '<a href="#application-roles">Application roles</a>' : ''}<a href="#workflow">Workflow</a><a href="#engineering">Engineering</a>${project.security || project.tradeoffs ? '<a href="#decisions">Decisions</a>' : ''}${project.result || project.nextStep ? '<a href="#outcome">Outcome</a>' : ''}<a href="#verification">Verification</a>${project.downloads ? '<a href="#downloads">Downloads</a>' : ''}</nav>
+<nav class="case-jumps" aria-label="In this case study"><a href="#overview">Overview</a>${project.role ? '<a href="#contribution">Contribution</a>' : ''}${project.roles ? '<a href="#application-roles">Application roles</a>' : ''}<a href="#workflow">Workflow</a>${project.media?.length ? '<a href="#product-experience">Screenshots</a>' : ''}<a href="#engineering">Engineering</a>${project.security || project.tradeoffs ? '<a href="#decisions">Decisions</a>' : ''}${project.result || project.nextStep ? '<a href="#outcome">Outcome</a>' : ''}<a href="#verification">Verification</a>${project.downloads ? '<a href="#downloads">Downloads</a>' : ''}</nav>
 <div class="case-body study-story">
   <section id="overview"><div><p class="eyebrow">Context</p><h2>The problem</h2></div><div><p class="lead">${escape(project.problem)}</p><p><strong>Who it serves</strong><br>${escape(project.users)}</p></div></section>
+  ${project.role ? `<section id="contribution"><div><h2>My contribution</h2></div><div><p>${escape(project.role)}</p><p><a href="${escape(project.source || project.repo)}">Project source and documentation ${arrow}</a></p></div></section>` : ""}
   ${project.roles ? `<section id="application-roles"><div><h2>Application roles</h2></div><div><dl class="case-evidence">${project.roles.map(([label, description]) => `<dt>${escape(label)}</dt><dd>${escape(description)}</dd>`).join("")}</dl><p><a href="${escape(project.releaseSource)}">Role documentation ${arrow}</a></p></div></section>` : ''}
-  <section id="workflow"><div><h2>Core workflow</h2></div><div><ol class="flow">${project.flow.map(step => `<li>${escape(step)}</li>`).join('')}</ol>${project.features ? `<ul>${project.features.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : ''}${projectMedia(project, root)}</div></section>
+  <section id="workflow"><div><h2>Core workflow</h2></div><div><ol class="flow">${project.flow.map(step => `<li>${escape(step)}</li>`).join('')}</ol>${project.features ? `<ul>${project.features.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : ''}</div></section>
+  ${project.media?.length ? `<section id="product-experience"><div><h2>Product experience</h2></div>${projectMedia(project, root)}</section>` : ""}
   <section id="engineering"><div><h2>Engineering</h2></div><div><p>${escape(project.architecture)}</p>
     ${project.dataModel ? `<h3>Data model and integrations</h3><dl class="case-evidence"><dt>Records</dt><dd>${escape(project.dataModel)}</dd><dt>Interfaces</dt><dd>${escape(project.integration)}</dd></dl><p><a href="${escape(project.technicalSource || project.source)}">Read the technical source ${arrow}</a></p>` : ''}
     ${project.proof ? `<h3>${escape(project.proof.heading)}</h3><p>${escape(project.proof.summary)}</p>${engineeringDiagram(project.proof)}<ul class="evidence-sources">${project.proof.references.map(ref => `<li><a href="${escape(ref.href)}">${escape(ref.label)} ${arrow}</a></li>`).join('')}</ul>` : ''}
@@ -385,6 +406,7 @@ export function study(project, next, previous) {
   <section id="verification"><div><h2>Verification</h2></div><div>${project.proof ? `<p>${escape(project.proof.verification)}</p>` : ''}<p>${escape(project.verification)}</p><p><a href="${escape(project.source || project.repo)}">Project documentation ${arrow}</a></p></div></section>
   ${project.downloads ? releaseCenter(project) : ''}
 </div>
+${related.length ? `<section class="case-related" aria-labelledby="related-title"><h2 id="related-title">Related projects</h2><ul>${related.map(item => `<li><a href="../${escape(item.id)}/">${escape(item.title)} ${arrow}</a></li>`).join("")}</ul></section>` : ""}
 <nav class="case-pagination" aria-label="Case study navigation">${previousLink}<a class="next-project" href="../${next.id}/"><span class="eyebrow">Next case study</span><strong>${escape(next.title)} ${arrow}</strong></a></nav></article>`
   });
 }
