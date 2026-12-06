@@ -49,6 +49,13 @@ const toolkit = [
     "<rect x=\"3\" y=\"4\" width=\"18\" height=\"6\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"6\" rx=\"1\"/><path d=\"M7 7h.01M7 17h.01\"/>"
   ],
   [
+    "Desktop development",
+    ["Java 21", "Swing", "FlatLaf", "JDBC", "MySQL"],
+    "hotel-management-system",
+    "Hotel Management System",
+    "<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4\"/>"
+  ],
+  [
     "Databases and storage",
     [
       "Firestore",
@@ -154,17 +161,17 @@ ${data ? `<script type="application/ld+json">${JSON.stringify({'@context':'https
 <nav id="navigation" aria-label="Main navigation">
 <a data-section="top" href="${root}"${route === '' && !missing ? ' aria-current="page"' : ''}>Home</a>
 <a data-section="work" href="${route === '' && !missing ? '#work' : root + 'work/'}"${current}>Work</a>
-<a data-section="about" href="${root}#about">About</a>
+<a href="${root}profile/"${route === 'profile/' ? ' aria-current="page"' : ''}>Profile</a>
 <a data-section="experience" href="${root}#experience">Experience</a>
-<a data-section="skills" href="${root}#skills">Skills</a>
-<a data-section="contact" href="${root}#contact">Contact</a>
+<a href="${root}skills/"${route === 'skills/' ? ' aria-current="page"' : ''}>Skills</a>
+<a href="${root}contact/"${route === 'contact/' ? ' aria-current="page"' : ''}>Contact</a>
 </nav>
 <div class="header-actions"><a class="resume-nav" href="${root}${resume}">Résumé ${arrow}</a>
 <button class="icon-button" type="button" data-theme-toggle hidden aria-label="Dark theme" aria-pressed="false">${sun}</button>
 <button class="icon-button menu-button" type="button" data-menu hidden aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">${menu}</button></div>
 </header>
 <main id="main" tabindex="-1">${body}</main>
-<footer class="shell footer"><a href="${root}" class="brand"><img src="${root}assets/mark.svg" width="32" height="32" alt=""> ${owner}</a><span class="footer-role">${escape(role)}</span><div class="footer-links"><a href="${root}work/">Work</a><a href="${root}#contact">Contact</a>${social}<a href="#top">Back to top ↑</a></div><small>© ${new Date().getUTCFullYear()} ${escape(shortName)}</small></footer>
+<footer class="shell footer"><a href="${root}" class="brand"><img src="${root}assets/mark.svg" width="32" height="32" alt=""> ${owner}</a><span class="footer-role">${escape(role)}</span><div class="footer-links"><a href="${root}work/">Work</a><a href="${root}profile/">Profile</a><a href="${root}skills/">Skills</a><a href="${root}contact/">Contact</a><a href="${root}${resume}">Résumé</a>${social}<a href="#top">Back to top ↑</a></div><small>© ${new Date().getUTCFullYear()} ${escape(shortName)}</small></footer>
 </body>
 </html>`;
 }
@@ -182,19 +189,19 @@ function releaseArtwork(root) {
   return `<figure class="project-visual project-cover official"><img src="${root}assets/${image.file}" width="${image.width}" height="${image.height}" fetchpriority="high" alt="${image.alt}"><figcaption>${image.caption}</figcaption></figure>`;
 }
 
-function showcaseImage(image, root, { priority = false, card = false } = {}) {
+function showcaseImage(image, root, { priority = false, card = false, fullWidth = false } = {}) {
   const source = root + 'assets/';
   const candidates = image.variants?.map(({ file, width }) => source + escape(file) + ' ' + width + 'w').join(', ');
   const fallback = image.variants?.find(item => item.width >= 960)?.file || image.file;
-  const sizes = card ? '(max-width: 820px) 92vw, 48vw' : '(max-width: 820px) 92vw, 1200px';
+  const sizes = fullWidth ? '(max-width: 1200px) 92vw, 1130px' : card ? '(max-width: 820px) 92vw, 48vw' : '(max-width: 820px) 92vw, 1200px';
   return `<img src="${source}${escape(fallback)}"${candidates ? ` srcset="${candidates}" sizes="${sizes}"` : ''} width="${image.width}" height="${image.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${escape(card ? '' : image.alt)}">`;
 }
 
-function projectVisual(project, root, { linked = false } = {}) {
+function projectVisual(project, root, { linked = false, fullWidth = false } = {}) {
   const title = escape(project.title);
   const artwork = project.cover || project.showcase?.[0];
   const source = root + 'assets/' + escape(project.id) + '-editorial';
-  const cover = artwork ? showcaseImage(artwork, root, { card: linked }) : `<img src="${source}.webp" srcset="${source}-480.webp 480w, ${source}.webp 960w" sizes="(max-width: 820px) 92vw, 48vw" width="960" height="540" loading="lazy" alt="">`;
+  const cover = artwork ? showcaseImage(artwork, root, { card: linked, fullWidth }) : `<img src="${source}.webp" srcset="${source}-480.webp 480w, ${source}.webp 960w" sizes="${fullWidth ? "(max-width: 1200px) 92vw, 1130px" : "(max-width: 820px) 92vw, 48vw"}" width="960" height="540" loading="lazy" alt="">`;
   return `<figure class="project-visual project-cover"${artwork ? ' data-showcase' : ''}>${linked ? `<a href="${root}work/${project.id}/" aria-label="Read the ${title} case study">${cover}</a>` : cover}<figcaption>${escape(artwork?.caption ?? 'Concept artwork')} · ${title}</figcaption></figure>`;
 }
 
@@ -220,7 +227,7 @@ function projectShowcase(project, root) {
 function cards(projects, root, heading = 'h3') {
   return `<div class="project-list">${projects.map(project => `<article class="project-row"${project.tone ? ` data-tone="${escape(project.tone)}"` : ''} data-category="${escape(project.type)}">
 <header class="project-title">${project.number ? `<span class="eyebrow">${escape(project.number)}</span>` : ''}<${heading}><a href="${root}work/${project.id}/">${escape(project.title)}</a></${heading}></header>
-${projectVisual(project, root, { linked: true })}
+${projectVisual(project, root, { linked: true, fullWidth: true })}
 <div class="project-info"><p class="eyebrow">${escape(project.type)} · ${escape(project.status)}</p>
 <p class="project-description">${escape(project.description)}</p>${project.role ? `<p class="project-role">${escape(project.role)}</p>` : ''}${chips(project.tags.slice(0, 3))}
 ${project.proof ? `<p class="project-proof"><strong>${escape(project.proof.heading)}</strong><a href="${root}work/${project.id}/#engineering" aria-label="Engineering evidence for ${escape(project.title)}">Engineering evidence ${arrow}</a></p>` : ''}
@@ -250,21 +257,34 @@ export function home(projects) {
 <div class="hero-bottom shell"><button type="button" class="intro-skip" data-skip-intro hidden>Skip intro</button><button type="button" class="intro-skip motion-button" data-pause-motion hidden aria-pressed="false">Pause motion</button><a href="#work">Continue to selected work <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="craft-chapter" id="work" aria-labelledby="work-title">
-<div class="chapter-opening ink-divider" data-chapter><img class="chapter-land" src="./assets/craft.webp" width="1536" height="512" loading="lazy" alt=""><div class="shell chapter-copy"><h2 id="work-title">Selected work.</h2><p>Engineering case studies across food ordering, hotel front-desk operations, grain management, and team collaboration.</p><a href="./work/" class="button">Browse project archive</a></div></div>
-<div class="shell craft-work">${cards(projects.filter(project => !project.additional),'./')}</div></section>
-<section class="section about" id="about" aria-labelledby="about-title"><div class="shell about-layout"><figure class="about-portrait"><img src="./assets/about-portrait.webp" width="640" height="800" loading="lazy" alt="${escape(owner)} seated in a dark denim jacket"></figure><div class="about-copy"><p class="eyebrow">About</p><h2 id="about-title">The person behind the code.</h2><p class="lead">${escape(bio)}</p><p>I’m interested in the decisions behind an interface, from retry-safe checkout to coordinating inventory and account updates. I’m studying backend architecture and application security alongside my project work.</p><a class="button" href="./${resume}">View résumé ${arrow}</a> <a class="button" href="#contact">Contact me <span aria-hidden="true">↓</span></a></div></div></section>
+<div class="chapter-opening ink-divider" data-chapter><img class="chapter-land" src="./assets/craft.webp" width="1536" height="512" loading="lazy" alt=""><div class="shell chapter-copy"><h2 id="work-title">Selected work.</h2><p>Engineering case studies across food ordering, hotel front-desk operations, grain management, and team collaboration.</p><a href="./work/" class="button">View all work</a></div></div>
+<div class="shell craft-work editorial-work">${cards(projects.filter(project => !project.additional),'./')}</div></section>
+${methodSection("./")}${skillsSection("./")}${profileSections("./")}<section class="section shell split more"><div><p class="eyebrow">More work</p><h2>Beyond the case studies.</h2></div><div class="additional-work">${archiveRows(projects.filter(project => project.additional),'./')}<a class="button" href="${github}?tab=repositories">All GitHub repositories ${arrow}</a></div></section>
+${contactSection("./")}`});
+}
+
+function profileSections(root) {
+  return `<section class="section about" id="about" aria-labelledby="about-title"><div class="shell about-layout"><figure class="about-portrait"><img src="${root}assets/about-portrait.webp" width="640" height="800" loading="lazy" alt="${escape(owner)} seated in a dark denim jacket"></figure><div class="about-copy"><p class="eyebrow">About</p><h2 id="about-title">The person behind the code.</h2><p class="lead">${escape(bio)}</p><p>I’m interested in the decisions behind an interface, from retry-safe checkout to coordinating inventory and account updates. I’m studying backend architecture and application security alongside my project work.</p><a class="button" href="${root}${resume}">View résumé ${arrow}</a> ${root === "./" ? `<a class="button" href="./profile/">Full profile ${arrow}</a>` : ""} <a class="button" href="${root}contact/">Contact me <span aria-hidden="true">↓</span></a></div></div></section>
 <section class="section shell split" id="experience" aria-labelledby="experience-title">
 <div><p class="eyebrow">Background</p><h2 id="experience-title">Experience &amp; education.</h2></div>
-<ol class="experience-list">${experience.map(entry => `<li><div class="experience-date">${escape(entry.dates)}</div><div><p class="eyebrow">${escape(entry.kind)}</p><h3>${escape(entry.title)}</h3>${entry.organization ? `<p>${escape(entry.organization)}</p>` : ""}${entry.detail ? `<p>${escape(entry.detail)}</p>` : ""}</div></li>`).join("")}</ol></section>
-<section class="section shell split craft-skills" id="skills" aria-labelledby="skills-title"><div><p class="eyebrow">Capabilities</p><h2 id="skills-title">My toolkit.</h2></div><dl class="toolkit">${toolkit.map(([title, tools, id, evidenceName, glyph]) => `<div><dt>${icon(glyph)} ${escape(title)}</dt><dd>${chips(tools)}<a href="./work/${id}/">${escape(evidenceName)} ${arrow}</a></dd></div>`).join("")}</dl></section>
-<section class="section shell" aria-labelledby="method-title"><p class="eyebrow">Approach</p><h2 id="method-title">How I build.</h2><ol class="process">${process.map(([label, detail, glyph]) => `<li><strong>${icon(glyph)} ${escape(label)}</strong><span>${escape(detail)}</span></li>`).join("")}</ol></section>
-<section class="section shell split more"><div><p class="eyebrow">More work</p><h2>Beyond the case studies.</h2></div><div class="additional-work">${archiveRows(projects.filter(project => project.additional),'./')}<a class="button" href="${github}?tab=repositories">All GitHub repositories ${arrow}</a></div></section>
-<section class="contact ink-divider" id="contact" aria-labelledby="contact-title" data-contact-scene>
-<img class="contact-land" src="./assets/connection.webp" width="1536" height="512" loading="lazy" alt="">
-<div class="shell contact-layout"><div class="contact-copy"><h2 id="contact-title">Let’s build something meaningful.</h2>
+<ol class="experience-list">${experience.map(entry => `<li><div class="experience-date">${escape(entry.dates)}</div><div><p class="eyebrow">${escape(entry.kind)}</p><h3>${escape(entry.title)}</h3>${entry.organization ? `<p>${escape(entry.organization)}</p>` : ""}${entry.detail ? `<p>${escape(entry.detail)}</p>` : ""}</div></li>`).join("")}</ol></section>`;
+}
+
+function skillsSection(root) {
+  return `<section class="section shell split craft-skills" id="skills" aria-labelledby="skills-title"><div><p class="eyebrow">Capabilities</p><h2 id="skills-title">My toolkit.</h2></div><dl class="toolkit">${toolkit.map(([title, tools, id, evidenceName, glyph]) => `<div><dt>${icon(glyph)} ${escape(title)}</dt><dd>${chips(tools)}<a href="${root}work/${id}/">${escape(evidenceName)} ${arrow}</a></dd></div>`).join("")}</dl></section>`;
+}
+
+function methodSection(root) {
+  return `<section class="section shell" aria-labelledby="method-title"><p class="eyebrow">Approach</p><h2 id="method-title">Designing and building software.</h2><p class="lead">I start with the workflow people need to complete, then test whether the software supports it.</p><ol class="process">${process.map(([label, detail, glyph]) => `<li><strong>${icon(glyph)} ${escape(label)}</strong><span>${escape(detail)}</span></li>`).join("")}</ol></section>`;
+}
+
+function contactSection(root, heading = 'h2') {
+  return `<section class="contact ink-divider" id="contact" aria-labelledby="contact-title" data-contact-scene>
+<img class="contact-land" src="${root}assets/connection.webp" width="1536" height="512" loading="lazy" alt="">
+<div class="shell contact-layout"><div class="contact-copy"><${heading} id="contact-title">Let’s build something meaningful.</${heading}>
 <p>Have a project in mind, a development opportunity, or a question about my work? Tell me what you’re building.</p>
 <div class="contact-address"><a href="mailto:${email}">${email}</a><button class="button" type="button" data-copy="${email}" hidden>Copy email</button></div>
-<p class="copy-status" data-copy-status role="status"></p><div class="contact-links"><a href="${github}">GitHub ${arrow}</a><a href="${linkedin}">LinkedIn ${arrow}</a><a href="./${resume}">Résumé ${arrow}</a></div></div>
+<p class="copy-status" data-copy-status role="status"></p><div class="contact-links"><a href="${github}">GitHub ${arrow}</a><a href="${linkedin}">LinkedIn ${arrow}</a><a href="${root}${resume}">Résumé ${arrow}</a></div></div>
 <form class="inquiry" data-inquiry data-email="${email}" hidden aria-describedby="inquiry-note">
 <h3>Project inquiries</h3><p id="inquiry-note">This opens a draft in your email app. Send it there, or copy your inquiry into another email app.</p>
 <div class="inquiry-fields"><label>Full name <input name="name" autocomplete="name" required maxlength="100"></label>
@@ -272,7 +292,19 @@ export function home(projects) {
 <label class="inquiry-wide">Inquiry type <select name="type" required><option value="">Choose an inquiry type</option><option>Flutter / Mobile App Development</option><option>Web Development</option><option>Full-Stack Development</option><option>Freelance Project</option><option>Internship or Job Opportunity</option><option>Collaboration</option><option>General Inquiry</option><option>Other</option></select></label>
 <label class="inquiry-wide">Message <textarea name="message" rows="4" required minlength="10" maxlength="700"></textarea></label></div>
 <button type="submit" class="button primary">Open email draft ${arrow}</button><button type="button" class="button" data-inquiry-copy>Copy inquiry</button><p data-inquiry-status role="status"></p><label data-inquiry-manual hidden>Copy your inquiry manually <textarea readonly rows="5"></textarea></label>
-</form></div></section>`});
+</form></div></section>`;
+}
+
+export function profilePage() {
+  return layout({ title: 'Profile', description: 'Meet Muhammad Irfan Waseem and explore his development background, education and engineering interests.', route: 'profile/', root: '../', body: `<header class="shell editorial-intro"><p class="eyebrow">Profile</p><h1>${escape(owner)}</h1><p>${escape(role)}</p></header>${profileSections('../')}` });
+}
+
+export function skills() {
+  return layout({ title: 'Skills', description: 'Explore the developer toolkit behind Muhammad Irfan Waseem’s mobile, web, desktop and business systems projects.', route: 'skills/', root: '../', body: `<header class="shell editorial-intro"><p class="eyebrow">Skills</p><h1>Professional capabilities.</h1><p>Engineering practices linked to the projects that use them.</p></header>${skillsSection('../')}${methodSection('../')}` });
+}
+
+export function contact() {
+  return layout({ title: 'Contact', description: 'Contact Muhammad Irfan Waseem for development projects, collaborations and professional opportunities.', route: 'contact/', root: '../', body: contactSection('../', 'h1') });
 }
 
 function archiveRows(projects, root) {

@@ -1,6 +1,6 @@
 {
   "name": "the-art-of-code",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,5 +8,8 @@
     "preview": "node scripts/preview.mjs",
     "test": "npm run build && npm run check",
     "check": "node --test scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
   }
 }

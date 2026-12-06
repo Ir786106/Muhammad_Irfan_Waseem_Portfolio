@@ -1,21 +1,30 @@
 const assert = require('node:assert/strict');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { mkdir } = require('node:fs/promises');
+const { chromium, firefox, webkit } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const engine = process.env.PORTFOLIO_BROWSER || 'chromium';
+const browserType = { chromium, firefox, webkit }[engine];
+if (!browserType) throw new Error('Unknown browser engine: ' + engine);
 
 const base = process.env.PORTFOLIO_URL || 'http://127.0.0.1:8179/Muhammad_Irfan_Waseem_Portfolio/';
 const widths = [320, 360, 375, 390, 414, 430, 480, 768, 1024, 1280, 1366, 1440, 1836, 1920, 2560];
 const projects = require('../src/projects.json');
-const routes = ['', 'work/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
+const routes = ['', 'work/', 'profile/', 'skills/', 'contact/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
 
 async function run() {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, timeout: 40000 });
+  const browser = await browserType.launch({
+    executablePath: engine === 'chromium' ? process.env.CHROMIUM_PATH : undefined,
+    timeout: 40000
+  });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
-    const page = await browser.newPage({ reducedMotion: 'reduce' });
     const failures = [];
     page.on('pageerror', error => failures.push(error.message));
     page.on('requestfailed', request => {
       const reason = request.failure()?.errorText;
       // Resizing or navigating can cancel a superseded responsive image request.
-      if (reason !== 'net::ERR_ABORTED') failures.push(reason + ' ' + request.url());
+      if (!['net::ERR_ABORTED', 'NS_BINDING_ABORTED'].includes(reason)) {
+        failures.push(reason + ' ' + request.url());
+      }
     });
     page.on('response', response => {
       if (response.url().startsWith(base) && response.status() >= 400) {
@@ -27,7 +36,7 @@ async function run() {
     });
     let checked = 0;
     for (const route of routes) {
-      assert.equal((await page.goto(base + route)).status(), 200);
+      assert.equal((await page.goto(base + route, { waitUntil: 'domcontentloaded' })).status(), 200);
       for (const colorScheme of ['dark', 'light']) {
         await page.emulateMedia({ colorScheme });
         for (const width of widths) {
@@ -50,13 +59,13 @@ async function run() {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     for (const project of projects) {
-      await page.goto(base);
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
       await page.getByRole('link', { name: 'Read the ' + project.title + ' case study' }).click();
       assert.equal(page.url(), base + 'work/' + project.id + '/');
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), project.title);
       assert.equal(await page.locator('.case-header .project-cover img').evaluate(async image => (await image.decode(), image.naturalWidth > 0)), true);
     }
-    await page.goto(base + 'work/hire-ready/');
+    await page.goto(base + 'work/hire-ready/', { waitUntil: 'domcontentloaded' });
     const opener = page.getByRole('link', { name: 'Enlarge Light interface concept' });
     await opener.click();
     const viewer = page.getByRole('dialog');
@@ -69,7 +78,7 @@ async function run() {
     await viewer.waitFor({ state: 'hidden' });
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Enlarge Light interface concept');
     assert.equal(await page.locator('html').evaluate(root => root.classList.contains('capture-open')), false);
-    await page.goto(base);
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
     const menu = page.getByRole('button', { name: 'Open navigation' });
     await menu.click();
     await page.keyboard.press('Escape');
@@ -77,7 +86,7 @@ async function run() {
     assert.ok(await menu.evaluate(element => document.activeElement === element));
     await page.locator('[data-theme-toggle]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-    await page.goto(base + 'work/');
+    await page.goto(base + 'work/', { waitUntil: 'domcontentloaded' });
     const search = page.getByRole('searchbox', { name: 'Search projects' });
     await search.fill('hotel swing');
     assert.equal(await page.locator('[data-category]:visible').count(), 1);
@@ -89,7 +98,7 @@ async function run() {
     await page.locator('[data-filter]').first().click();
     assert.equal(await page.locator('[data-category]:visible').count(), projects.length);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(base);
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
     const pause = page.getByRole('button', { name: /Pause motion/ });
     await pause.click();
     assert.equal(await pause.getAttribute('aria-pressed'), 'true');
@@ -105,8 +114,12 @@ async function run() {
     await degraded.goto(base);
     assert.ok(await degraded.getByRole('heading', { level: 1 }).isVisible());
     assert.deepEqual(failures, []);
-    console.log(JSON.stringify({ checked, failures, mobileMenu: true, theme: true, filters: true,
+    console.log(JSON.stringify({ engine, checked, failures, mobileMenu: true, theme: true, filters: true,
       pause: true, noJavaScript: true, missingDecoration: true }));
+  } catch (error) {
+    await mkdir('test-results', { recursive: true });
+    await page.screenshot({ path: 'test-results/' + engine + '-failure.png', timeout: 5000 }).catch(() => {});
+    throw error;
   } finally {
     await browser.close();
   }

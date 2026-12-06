@@ -8,7 +8,7 @@ import { test } from 'node:test';
 const dist = new URL('../dist/', import.meta.url);
 const projects = JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'));
 
-const routes = ['', 'work/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
+const routes = ['', 'work/', 'profile/', 'skills/', 'contact/', ...projects.map(project => 'work/' + project.id + '/'), '404.html'];
 
 for (const route of routes) {
   test('Document and internal targets: ' + (route || 'home'), async () => {
@@ -97,7 +97,7 @@ test('Search metadata, sitemap and robots describe the same public pages', async
     if (location === origin) {
       const graph = JSON.parse(json)['@graph'];
       assert.ok(graph.some(entry => entry['@type'] === 'ProfilePage' && entry.mainEntity['@id'] === origin + '#person'));
-    } else if (location !== origin + 'work/') {
+    } else if (location.startsWith(origin + 'work/') && location !== origin + 'work/') {
       const graph = JSON.parse(json)['@graph'];
       const crumbs = graph.find(entry => entry['@type'] === 'BreadcrumbList');
       assert.deepEqual(crumbs.itemListElement.map(entry => entry.item), [origin, origin + 'work/', location]);
